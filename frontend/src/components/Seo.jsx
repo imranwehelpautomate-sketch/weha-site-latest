@@ -4,11 +4,11 @@
 
 const SITE_URL = (process.env.REACT_APP_SITE_URL || "https://www.wehelpautomate.com").replace(/\/$/, "");
 const DEFAULT_IMG = `${SITE_URL}/og-default.png`;
-const DEFAULT_TITLE = "WeHA | Ragnar, Your AI SEO Director, and Custom AI Automation";
+const DEFAULT_TITLE = "Ragnar, Your AI SEO Director | WeHA";
 
 export default function Seo({
   title,
-  description = "WeHA builds AI software for growing businesses. Ragnar is your AI SEO director on your own server. Custom AI automation too.",
+  description = "Ragnar is AI SEO software from WeHA: an AI SEO director and eight AI specialists, installed on your own server and trained on your data. In pilot now.",
   path = "/",
   image,
   type = "website",

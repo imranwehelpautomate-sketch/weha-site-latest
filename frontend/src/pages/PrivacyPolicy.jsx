@@ -12,7 +12,7 @@ const SECTIONS = [
     n: 1,
     heading: "Introduction",
     paras: [
-      'We Help Automate ("we," "our," or "us") respects your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website wehelpautomate.com, use our software, or engage us for a custom build.',
+      'We Help Automate ("we," "our," or "us") respects your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website wehelpautomate.com, use our software, including Ragnar, or join our pilot programme.',
     ],
   },
   {
@@ -22,13 +22,14 @@ const SECTIONS = [
       "Personal Information: When you book a call, fill out a form, or contact us, we may collect your name, email address, phone number, company name, and job title.",
       "Usage Data: We automatically collect information about your device, browser, IP address, pages visited, and referring URLs through cookies and similar technologies.",
       "Communications: If you email us or use our chat, we retain the content of those communications.",
+      "Ragnar customer data: Ragnar customer data stays on the customer's own server and does not reach WeHA systems.",
     ],
   },
   {
     n: 3,
     heading: "How We Use Your Information",
     paras: [
-      "We use collected information to: provide and improve our services; respond to inquiries and schedule calls; send relevant updates (with your consent); analyze website usage and optimize performance; comply with legal obligations.",
+      "We use collected information to: provide and improve our software and pilot programme; respond to inquiries and schedule calls; send relevant updates (with your consent); analyze website usage and optimize performance; comply with legal obligations.",
     ],
   },
   {
@@ -103,7 +104,7 @@ export default function PrivacyPolicy() {
         title="Privacy"
         italicWord="Policy."
         subtitle={`Last updated: ${LAST_UPDATED}`}
-        showForm={false}
+
       />
 
       <ScrollSection direction="left" settle depth={0} intensity={0.4}>

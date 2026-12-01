@@ -5,24 +5,11 @@ import {
   ArrowRight,
   ArrowUpRight,
   Plus,
-  Inbox,
-  Sparkles,
-  Database,
-  Send,
-  CalendarClock,
-  Bell,
   FileText,
-  Eye,
-  RefreshCw,
+  Bell,
   AlertCircle,
   UserCheck,
-  Lightbulb,
   Share2,
-  LayoutDashboard,
-  CalendarCheck,
-  Video,
-  Mail,
-  Table,
   ChevronLeft,
   ChevronRight,
   X,
@@ -30,56 +17,35 @@ import {
   Check,
   Users,
   Search,
+  Compass,
+  ClipboardList,
+  LineChart,
+  Wrench,
+  Map,
+  PenLine,
+  Sparkles,
+  Megaphone,
+  Package,
 } from "lucide-react";
 import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import Reveal from "@/components/Reveal";
 import MaskReveal from "@/components/MaskReveal";
 import Magnetic from "@/components/Magnetic";
-import IntegrationStrip from "@/components/IntegrationStrip";
 import ScrollSection from "@/components/ScrollSection";
-import CountUp from "@/components/CountUp";
-import TabSwitch from "@/components/TabSwitch";
 import FlowDiagram from "@/components/FlowDiagram";
-import CostSlider from "@/components/CostSlider";
 import Seo from "@/components/Seo";
 import { EASE } from "@/lib/motion";
 import { useBooking } from "@/context/BookingContext";
 import { ORG, WEBSITE, breadcrumb, webPage, faqPage, graph } from "@/lib/seoSchemas";
 
-// Three persona confessions (label = persona + time, then the quote).
+const META_TITLE = "Ragnar, your AI SEO director";
+const META_DESCRIPTION =
+  "Ragnar is AI SEO software from WeHA: an AI SEO director and eight AI specialists, installed on your own server and trained on your data. In pilot now.";
+
+// Four SEO pains (label = persona + time, then the quote).
 const pains = [
   {
-    label: "Agency founder · 11:52 PM",
-    quote:
-      "Client reporting week again. Six dashboards, four spreadsheets, the same numbers pasted into slides. Every single month.",
-  },
-  {
-    label: "Ecommerce founder · 8:14 AM",
-    quote:
-      "Abandoned carts, unanswered DMs, review requests we never send. We know the playbook. Nobody has time to actually run it.",
-  },
-  {
-    label: "SaaS founder · 9:40 PM",
-    quote:
-      "A demo request came in Friday night. We replied Monday morning. They had already signed with someone else.",
-  },
-  {
-    label: "Recruitment firm · 7:20 PM",
-    quote:
-      "Three hundred CVs for one role. Screening, formatting, scheduling, follow-ups, all by hand. Great candidates go cold before we even reply.",
-  },
-  {
-    label: "Marketing head · 6:05 PM",
-    quote:
-      "A team of two doing the work of six. Content, campaigns, reporting: everything ships late because we are stuck stitching tools together.",
-  },
-  {
-    label: "Sales head · 10:15 PM",
-    quote:
-      "My reps spend half their day updating the CRM and chasing quotes instead of selling. Small team, no ops person, pipeline slipping through the cracks.",
-  },
-  {
-    label: "Founder · 7:45 AM",
+    label: "Founder · 11:40 PM",
     quote:
       "We post every week and still don't show up on Google. I asked ChatGPT about our category and it named three competitors, not us.",
   },
@@ -88,397 +54,121 @@ const pains = [
     quote:
       "Our SEO agency sends one PDF a month. I can't see what they did, why they did it, or what changed on the site.",
   },
-];
-
-// Flagship flows shown in the flow section (each replays on tab switch).
-const FLOWS = [
   {
-    id: "seo",
-    label: "Ragnar (AI SEO)",
-    steps: [
-      { icon: Users, title: "Daily standup", caption: "Nine specialists compare notes" },
-      { icon: Search, title: "Site checked", caption: "Technical SEO finds pages Google can't index" },
-      { icon: FileText, title: "Fixes drafted", caption: "Every change logged and can be undone" },
-      { icon: UserCheck, title: "You approve", caption: "Plans, risky changes and anything public" },
-      { icon: Share2, title: "Content published", caption: "In your voice, every fact sourced" },
-      { icon: Bell, title: "Daily brief", caption: "Ragnar reports what changed" },
-    ],
+    label: "Founder · 9:05 AM",
+    quote: "An audit found 140 issues on our site. Six months later, most of them are still there.",
   },
   {
-    id: "speed",
-    label: "Speed to lead",
-    steps: [
-      { icon: Inbox, title: "Lead comes in", caption: "Website, ad, WhatsApp or DM" },
-      { icon: Sparkles, title: "AI qualifies it", caption: "Intent, budget signals, fit" },
-      { icon: Database, title: "CRM updated", caption: "Enriched, tagged, assigned" },
-      { icon: Send, title: "Reply in minutes", caption: "Personal and on-brand, day or night" },
-      { icon: CalendarClock, title: "Follow-ups queued", caption: "Day 2 and day 5, automatic" },
-      { icon: Bell, title: "You get one ping", caption: "A clean summary, not another task" },
-    ],
-  },
-  {
-    id: "pipeline",
-    label: "Sales pipeline",
-    steps: [
-      { icon: FileText, title: "Proposal sent", caption: "Your rates, your template" },
-      { icon: Eye, title: "Opens tracked", caption: "You know the moment they read it" },
-      { icon: RefreshCw, title: "Chase-ups automatic", caption: "Polite, persistent, until they answer" },
-      { icon: Database, title: "Pipeline updates itself", caption: "No more stale deal stages" },
-      { icon: AlertCircle, title: "Cold deals flagged", caption: "Before they die quietly" },
-      { icon: UserCheck, title: "You close", caption: "The system did the chasing" },
-    ],
-  },
-  {
-    id: "content",
-    label: "Content engine",
-    steps: [
-      { icon: Lightbulb, title: "One idea goes in", caption: "A topic, a transcript, a rough note" },
-      { icon: Sparkles, title: "AI drafts in your voice", caption: "Post, email and captions" },
-      { icon: UserCheck, title: "You approve", caption: "One tap, edits optional" },
-      { icon: Share2, title: "Published everywhere", caption: "LinkedIn, Instagram, newsletter" },
-      { icon: RefreshCw, title: "Repurposed automatically", caption: "One asset becomes ten" },
-      { icon: LayoutDashboard, title: "Performance logged", caption: "What worked, ready for next week" },
-    ],
-  },
-  {
-    id: "reporting",
-    label: "Marketing reporting",
-    steps: [
-      { icon: Database, title: "Channels connected", caption: "Ads, analytics, email, CRM" },
-      { icon: RefreshCw, title: "Data pulled nightly", caption: "No exports, no copy-paste" },
-      { icon: Sparkles, title: "AI writes the summary", caption: "What changed and why it matters" },
-      { icon: LayoutDashboard, title: "Dashboard updates", caption: "Live, not last month" },
-      { icon: Send, title: "Report in your inbox", caption: "Monday 8 AM, client-ready" },
-    ],
-  },
-  {
-    id: "recruitment",
-    label: "Recruitment agency",
-    steps: [
-      { icon: Inbox, title: "CVs come in", caption: "Job boards, referrals, email" },
-      { icon: Sparkles, title: "AI screens & ranks", caption: "Skills, experience, role fit" },
-      { icon: FileText, title: "CV reformatted", caption: "Your branded template, instantly" },
-      { icon: CalendarCheck, title: "Interviews booked", caption: "Candidate and client, synced" },
-      { icon: Send, title: "Updates go out", caption: "Everyone kept in the loop" },
-      { icon: Database, title: "ATS updated", caption: "Every stage logged, zero typing" },
-    ],
-  },
-  {
-    id: "onboarding",
-    label: "SaaS onboarding",
-    steps: [
-      { icon: UserCheck, title: "New signup", caption: "Trial or paid, welcomed instantly" },
-      { icon: Mail, title: "Welcome sequence", caption: "Personalized to their plan" },
-      { icon: Sparkles, title: "AI guides setup", caption: "Nudges toward the aha moment" },
-      { icon: CalendarClock, title: "Check-ins scheduled", caption: "Right message, right day" },
-      { icon: AlertCircle, title: "At-risk flagged", caption: "Before they quietly churn" },
-      { icon: LayoutDashboard, title: "Health tracked", caption: "Activation and usage, live" },
-    ],
+    label: "Content lead · 6:15 PM",
+    quote: "We write a lot. Nobody can tell me which topics will actually bring customers.",
   },
 ];
 
-// Who this is for. Each entry powers a card + an expanded detail view.
-// stack logos: { name, slug } => /logos/{slug}.svg (or ext), { name, domain } => favicon.
+// A day with Ragnar: the one flow shown over the network.
+const RAGNAR_FLOW = [
+  { icon: Users, title: "Morning standup", caption: "Ragnar and eight specialists compare notes" },
+  { icon: Search, title: "Site checked", caption: "Technical SEO finds pages Google can't index" },
+  { icon: FileText, title: "Content drafted", caption: "Content Writer drafts in your voice, every fact sourced" },
+  { icon: UserCheck, title: "You approve", caption: "Plans, risky changes and anything public. You reply \"Go Ragnar\"" },
+  { icon: Share2, title: "The change goes live", caption: "Logged, checked by a re-crawl, and it can be undone" },
+  { icon: Bell, title: "Daily brief", caption: "Ragnar reports what changed, in your daily brief" },
+];
+
+// Meet the crew: Ragnar and eight specialists, one line each.
+const crew = [
+  { icon: Compass, title: "Ragnar (SEO Director)", body: "Your one point of contact. Sends the daily brief." },
+  { icon: ClipboardList, title: "SEO Manager", body: "Plans each sprint and keeps the team on schedule." },
+  { icon: Users, title: "SEO Lead", body: "Reviews the team's work before it reaches you." },
+  { icon: LineChart, title: "SEO Analyst", body: "Measures rankings, traffic and results." },
+  { icon: Wrench, title: "Technical SEO", body: "Fixes crawl, speed, schema and indexing problems." },
+  { icon: Map, title: "Content Strategist", body: "Chooses the topics worth winning." },
+  { icon: PenLine, title: "Content Writer", body: "Writes drafts in your voice." },
+  { icon: Sparkles, title: "AEO/GEO Specialist", body: "Works on being cited in AI answers." },
+  { icon: Megaphone, title: "Distribution Specialist", body: "Gets finished content in front of the right people." },
+];
+
+// Who Ragnar is for. Each entry powers a card + an expanded detail view.
 const industries = [
   {
-    tag: "Agencies",
-    title: "Marketing & Creative Agencies",
-    body: "Client reporting that writes itself. Onboarding that runs without the founder. More clients on the same headcount.",
-    useCase:
-      "Agencies win on output and margin. We build custom automations for the repetitive delivery work: reporting, onboarding and content ops. The same team serves more clients without burning out or hiring ahead of revenue.",
-    painpoints: [
-      "Client reporting eats a full day every month, for every account.",
-      "Onboarding still depends on the founder chasing logins and assets.",
-      "Content and campaigns ship late because the tools do not talk to each other.",
-      "No single view of what is due, live or overdue across every client.",
-    ],
-    departments: [
-      "Client reporting & dashboards",
-      "Onboarding & asset intake",
-      "Content production & scheduling",
-      "Campaign QA & approvals",
-      "Billing & renewal tracking",
-      "Lead nurture & pitches",
-    ],
-    stack: [
-      { name: "HubSpot", slug: "hubspot" },
-      { name: "Notion", slug: "notion" },
-      { name: "Slack", slug: "slack" },
-      { name: "Airtable", slug: "airtable" },
-      { name: "Google Sheets", slug: "googlesheets" },
-      { name: "OpenAI", slug: "openai" },
-    ],
-  },
-  {
-    tag: "Recruitment",
-    title: "Recruitment Agencies",
-    body: "Candidate screening, CV formatting, interview scheduling and follow-ups, automated end to end. Great candidates get a reply in minutes, not days, so you place roles faster.",
-    useCase:
-      "Placement speed is everything. Our custom builds automate sourcing admin, screening and scheduling so recruiters spend their day talking to people, not formatting CVs or copying data between systems.",
-    painpoints: [
-      "Hundreds of CVs to screen and reformat by hand for every role.",
-      "Great candidates go cold before anyone finds time to reply.",
-      "Interview scheduling is endless back-and-forth across calendars.",
-      "The ATS is always out of date because every update is manual.",
-    ],
-    departments: [
-      "Candidate sourcing & CV parsing",
-      "Screening & shortlisting",
-      "CV reformatting to your template",
-      "Interview scheduling",
-      "Candidate & client comms",
-      "ATS / CRM hygiene",
-    ],
-    stack: [
-      { name: "LinkedIn", domain: "linkedin.com" },
-      { name: "Calendly", domain: "calendly.com" },
-      { name: "Gmail", domain: "mail.google.com" },
-      { name: "HubSpot", slug: "hubspot" },
-      { name: "Slack", slug: "slack" },
-      { name: "OpenAI", slug: "openai" },
-    ],
-  },
-  {
-    tag: "Remote",
-    title: "Work From Home & Remote Teams",
-    body: "A workforce scattered across cities, sometimes across the globe. Automations keep everyone in sync so nothing gets lost between inboxes and no one waits on a colleague who is asleep.",
-    useCase:
-      "When your team is spread across cities, or even continents, coordination becomes the hidden tax. We wire your tools together so handoffs, approvals and status updates move on their own, and work keeps flowing while half the team sleeps.",
-    painpoints: [
-      "Work stalls for hours waiting on a colleague in another timezone.",
-      "Status updates and approvals get buried in chat and email.",
-      "No single source of truth for who owns what, right now.",
-      "Managers lose hours stitching scattered updates into reports.",
-    ],
-    departments: [
-      "Task & handoff routing",
-      "Approvals & sign-offs",
-      "Async status reporting",
-      "Onboarding & IT access",
-      "Meeting notes & follow-ups",
-      "Timezone coordination",
-    ],
-    stack: [
-      { name: "Slack", slug: "slack" },
-      { name: "Notion", slug: "notion" },
-      { name: "Google Calendar", domain: "calendar.google.com" },
-      { name: "Zoom", domain: "zoom.us" },
-      { name: "Zapier", slug: "zapier" },
-      { name: "Gmail", domain: "mail.google.com" },
-    ],
+    tag: "SaaS",
+    title: "SaaS",
+    hurts:
+      "Competitors own the comparison and \"best tool for\" searches, and AI answers name them.",
+    crew: "Comparison pages, technical fixes, AEO work on the questions buyers ask.",
   },
   {
     tag: "Ecommerce",
-    title: "Ecommerce & D2C Brands",
-    body: "Abandoned carts chased, reviews requested, support triaged. The revenue playbook, finally running 24/7.",
-    useCase:
-      "D2C margins live and die on repeat purchases. Our custom builds automate the revenue plays: abandoned carts, reviews, support and win-backs. Your store sells around the clock without a bigger team.",
-    painpoints: [
-      "Abandoned carts are never chased consistently.",
-      "Support tickets spike during launches and overwhelm the team.",
-      "Reviews and UGC are left on the table.",
-      "Win-back and loyalty flows exist only on paper.",
-    ],
-    departments: [
-      "Abandoned cart recovery",
-      "Support & returns triage",
-      "Reviews & loyalty",
-      "Post-purchase upsell",
-      "Inventory & fulfilment alerts",
-      "Marketing reporting",
-    ],
-    stack: [
-      { name: "Shopify", domain: "shopify.com" },
-      { name: "Stripe", domain: "stripe.com" },
-      { name: "Mailchimp", domain: "mailchimp.com" },
-      { name: "WhatsApp", slug: "whatsapp" },
-      { name: "Zapier", slug: "zapier" },
-      { name: "OpenAI", slug: "openai" },
-    ],
+    title: "Ecommerce and D2C",
+    hurts: "Thousands of product and category pages, thin descriptions, crawl waste.",
+    crew: "Technical clean-up, schema, category content in your voice.",
   },
   {
-    tag: "SaaS",
-    title: "SaaS & Tech Startups",
-    body: "Every trial signup and demo request answered in minutes. Your pipeline updates itself while you ship product.",
-    useCase:
-      "For SaaS, speed to lead and time-to-value decide growth. Our custom builds automate trial onboarding, lead response and health tracking so activation goes up and churn signals surface before it is too late.",
-    painpoints: [
-      "Demo and trial signups wait too long for a first reply.",
-      "Onboarding is one-size-fits-all, so activation lags.",
-      "At-risk accounts churn quietly with no early warning.",
-      "The pipeline and CRM are always slightly out of date.",
-    ],
-    departments: [
-      "Lead response & routing",
-      "Trial onboarding sequences",
-      "Product-usage tracking",
-      "Churn / at-risk alerts",
-      "Pipeline & CRM sync",
-      "Customer comms",
-    ],
-    stack: [
-      { name: "HubSpot", slug: "hubspot" },
-      { name: "Slack", slug: "slack" },
-      { name: "Stripe", domain: "stripe.com" },
-      { name: "Intercom", domain: "intercom.com" },
-      { name: "GitHub", slug: "github" },
-      { name: "OpenAI", slug: "openai" },
-    ],
+    tag: "B2B",
+    title: "B2B and professional services",
+    hurts: "Long buying cycles, expertise that never reaches the page.",
+    crew: "A knowledge base from your own material, content that shows it, reporting tied to leads.",
   },
   {
-    tag: "Consultants",
-    title: "Coaches, Consultants & Online Businesses",
-    body: "Discovery calls booked, no-shows reminded, follow-ups sent. You sell and deliver; the admin runs itself.",
-    useCase:
-      "Your time is the product. Our custom builds automate everything around the session: booking, reminders, intake, follow-ups and content. You spend your hours delivering, not doing admin.",
-    painpoints: [
-      "Discovery calls turn into a scheduling ping-pong match.",
-      "No-shows quietly kill the calendar and the revenue.",
-      "Intake forms and prep are chased manually every single time.",
-      "Follow-up and nurture stop the moment a call ends.",
-    ],
-    departments: [
-      "Discovery & session booking",
-      "Reminders & no-show reduction",
-      "Client intake & prep",
-      "Follow-up & nurture",
-      "Content & newsletter",
-      "Payments & invoicing",
-    ],
-    stack: [
-      { name: "Calendly", domain: "calendly.com" },
-      { name: "Zoom", domain: "zoom.us" },
-      { name: "Stripe", domain: "stripe.com" },
-      { name: "Typeform", domain: "typeform.com" },
-      { name: "Gmail", domain: "mail.google.com" },
-      { name: "OpenAI", slug: "openai" },
-    ],
-  },
-  {
-    tag: "FinTech & BFSI",
-    title: "FinTech, Banking & Insurance",
-    body: "Onboarding, KYC checks, reconciliation and compliance reporting, handled automatically. Faster approvals, cleaner audit trails, and a team freed from copy-pasting between systems.",
-    useCase:
-      "In financial services, speed and accuracy both matter and manual work costs you on each one. Our custom builds automate KYC and onboarding, transaction reconciliation and compliance reporting, with a human kept in the loop wherever judgment or regulation demands it.",
-    painpoints: [
-      "KYC and onboarding checks are slow, manual and easy to get wrong.",
-      "Reconciliation across accounts and systems eats analyst hours.",
-      "Compliance and regulatory reports are assembled by hand every cycle.",
-      "Customer queries about payments and applications pile up unanswered.",
-    ],
-    departments: [
-      "KYC / AML & onboarding",
-      "Transaction reconciliation",
-      "Compliance & regulatory reporting",
-      "Fraud & risk alerts",
-      "Customer support triage",
-      "Loan & claims processing",
-    ],
-    stack: [
-      { name: "Plaid", domain: "plaid.com" },
-      { name: "Stripe", domain: "stripe.com" },
-      { name: "Salesforce", domain: "salesforce.com" },
-      { name: "DocuSign", domain: "docusign.com" },
-      { name: "Slack", slug: "slack" },
-      { name: "OpenAI", slug: "openai" },
-    ],
-  },
-  {
-    tag: "Healthcare",
-    title: "Medical & Healthcare",
-    body: "Patient intake, scheduling, reminders and records updates, running on their own. Less time on admin, more time on care, with sensitive data handled carefully.",
-    useCase:
-      "Clinics and healthcare teams lose hours to admin that has nothing to do with care. Our custom builds automate patient intake, scheduling, reminders and records updates, keeping sensitive data secure and a human in the loop for anything clinical.",
-    painpoints: [
-      "Patient intake and forms are collected and re-keyed by hand.",
-      "No-shows drain the calendar because reminders go out inconsistently.",
-      "Records and referrals are updated manually across systems.",
-      "Front-desk staff drown in scheduling calls and follow-ups.",
-    ],
-    departments: [
-      "Patient intake & forms",
-      "Appointment scheduling",
-      "Reminders & no-show reduction",
-      "Records & referral updates",
-      "Billing & insurance prep",
-      "Follow-up & recall",
-    ],
-    stack: [
-      { name: "Calendly", domain: "calendly.com" },
-      { name: "Twilio", domain: "twilio.com" },
-      { name: "Google Workspace", domain: "workspace.google.com" },
-      { name: "DocuSign", domain: "docusign.com" },
-      { name: "Zapier", slug: "zapier" },
-      { name: "OpenAI", slug: "openai" },
-    ],
+    tag: "Local",
+    title: "Local businesses",
+    hurts: "Invisible in the map pack and \"near me\" searches.",
+    crew: "The Local SEO add-on, on any package.",
   },
 ];
 
-// Renders a brand logo for the tech-stack grid. Uses a local SVG/PNG when a
-// slug is given, otherwise falls back to the Google favicon service by domain.
-const stackFavicon = (domain) =>
-  `https://www.google.com/s2/favicons?domain=${domain}&sz=128`;
-
-function StackLogo({ name, slug, domain, ext = "svg" }) {
-  const src = domain
-    ? stackFavicon(domain)
-    : `${process.env.PUBLIC_URL || ""}/logos/${slug}.${ext}`;
-  return (
-    <div className="flex items-center gap-2.5 rounded-full border border-weha-border bg-weha-surface px-3.5 py-2">
-      <img
-        src={src}
-        alt={`${name} logo`}
-        className="h-5 w-5 object-contain rounded-sm"
-        loading="lazy"
-        decoding="async"
-        onError={(e) => { e.currentTarget.style.display = "none"; }}
-      />
-      <span className="text-sm font-medium text-weha-text whitespace-nowrap">{name}</span>
-    </div>
-  );
-}
-
-// Why WeHA (dark section) bullets, unchanged.
-const whyWeha = [
-  "You own every system we build, no lock-in, no monthly hostage fees.",
-  "We build on the tools you already use wherever we can.",
-  "Custom builds go live in days, not months, so you see value almost immediately.",
-  "Every build is documented and delivered, so you are in control.",
-  "Ragnar's work is visible: a team room you can watch, not a monthly PDF.",
+// Packages strip.
+const packages = [
+  { title: "Ragnar Solo", body: "One AI SEO executive for technical SEO, content strategy and writing. Suits smaller sites." },
+  { title: "A focused team", body: "Ragnar plus the specialists your site needs most." },
+  { title: "The full department", body: "Ragnar and all eight specialists, each doing one job." },
 ];
 
-// Dogfooding stats row inside the dark section.
-const stats = [
-  { value: 100, suffix: "%", label: "yours: code, docs and accounts" },
-  { value: 30, suffix: " days", label: "of support after every custom build" },
-  { value: 0, suffix: "", text: "Zero", label: "markup on any tool you need" },
+// Why Ragnar (dark band) bullets.
+const whyRagnar = [
+  "Runs on your own server. Your data and conversations stay with you.",
+  "Nothing important goes out on its own. Every approval reads \"Go Ragnar\".",
+  "Every fact in the knowledge base points back to its source.",
+  "Every site change is logged, checked and can be undone.",
+  "Numbers come from real data and code, never from a guess.",
+  "A team room you can watch, not a monthly PDF.",
+];
+
+// Where Ragnar is today.
+const roadmap = [
+  { title: "Now", body: "Running on our own website." },
+  { title: "Next", body: "First outside pilot partners." },
+  { title: "Then", body: "General release, with pricing." },
 ];
 
 // FAQ.
 const faqs = [
   {
-    q: "How much do custom builds cost?",
-    a: "The scoping call is free. Custom builds are scoped and priced before we start, so you never get a surprise invoice. And if a workflow is not worth automating, we will tell you that too.",
-  },
-  {
-    q: "Our tools are old and messy. Will this still work?",
-    a: "Almost certainly. Our custom builds sit on top of what you already run, including the spreadsheets. If something genuinely cannot connect, you will know on the scoping call, not after you have paid.",
-  },
-  {
-    q: "What happens when something breaks after handoff?",
-    a: "Every custom build ships with plain-English documentation and 30 days of support. After that you own a system your team understands, and we are one message away.",
-  },
-  {
-    q: "We are not technical people.",
-    a: "You do not need to be. You approve things from your phone and read clear summaries. The software does the technical part. That is what it is for.",
-  },
-  {
     q: "What is Ragnar?",
-    a: "Ragnar is our AI SEO software: an AI director and his crew of nine AI specialists, installed on your own server and trained on your data. Ragnar sends you a daily brief. You approve plans, risky changes and anything public. Every change is logged and can be undone. It is built for businesses in India, the US and Canada.",
+    a: "AI SEO software: an AI director and eight AI specialists, installed on your own server and trained on your data. Ragnar sends you a daily brief. You approve plans, risky changes and anything public.",
   },
   {
-    q: "What does Ragnar cost?",
-    a: "Pricing is not published yet. It comes with general release. Ragnar is in pilot and we are taking pilot partners now; book a call and ask.",
+    q: "Is this an agency?",
+    a: "No. Ragnar is software we license. It runs every day on your server. There is no retainer team behind it doing the work by hand.",
+  },
+  {
+    q: "Is Ragnar a person?",
+    a: "No. Ragnar is always an AI, and always says so.",
+  },
+  {
+    q: "Do I need to be technical?",
+    a: "No. You read a short brief and approve from your phone. Ragnar handles the technical part.",
+  },
+  {
+    q: "Which websites does it work with?",
+    a: "On WordPress, our plugin applies approved changes. Other sites get changes as a Git pull request or through the platform's own connection.",
+  },
+  {
+    q: "Where does my data go?",
+    a: "It stays on your server. The crew reads only the data you grant.",
+  },
+  {
+    q: "What does it cost?",
+    a: "Pricing comes with general release. Ragnar is in pilot; book a call and ask.",
   },
 ];
 
@@ -486,34 +176,19 @@ export default function Home() {
   const { openBooking } = useBooking();
 
   const rotatingWords = [
-    "your manual tasks",
-    "your workflows",
-    "your follow-ups",
-    "your reporting",
-    "your onboarding",
-    "your invoicing",
-    "your lead routing",
-    "your ads",
-    "your email marketing",
-    "your SEO",
+    "your Google rankings",
     "your AI search visibility",
-    "your content marketing",
-    "your proposals",
-    "your recruitment",
-    "your bookings",
-    "your client management",
-    "your worries",
-    "your stress",
+    "your technical SEO",
+    "your content plan",
+    "your weekly report",
   ];
   const [wordIndex, setWordIndex] = useState(0);
   const [visible, setVisible] = useState(true);
 
-  // Flagship flow tab + FAQ accordion state.
-  const [activeTab, setActiveTab] = useState(FLOWS[0].id);
-  const activeFlow = FLOWS.find((f) => f.id === activeTab) || FLOWS[0];
+  // FAQ accordion state.
   const [openFaq, setOpenFaq] = useState(0);
 
-  // "Who this is for" — index of the expanded industry (null = closed).
+  // "Who Ragnar is for": index of the expanded industry (null = closed).
   const [expandedIndustry, setExpandedIndustry] = useState(null);
   // While the industry modal is open, lock body scroll and close on Escape.
   useEffect(() => {
@@ -530,7 +205,7 @@ export default function Home() {
     };
   }, [expandedIndustry]);
 
-  // "Sound familiar?" slider — horizontal scroll with arrow controls.
+  // "Sound familiar?" slider: horizontal scroll with arrow controls.
   const painsRef = useRef(null);
   const scrollPains = (dir) => {
     const el = painsRef.current;
@@ -539,7 +214,7 @@ export default function Home() {
     el.scrollBy({ left: dir * amount, behavior: "smooth" });
   };
 
-  // Hero → first-section handoff: as the hero scrolls away it lifts + fades,
+  // Hero to first-section handoff: as the hero scrolls away it lifts + fades,
   // synced with the network camera pulling the viewer inward.
   const heroRef = useRef(null);
   const { scrollYProgress: heroProgress } = useScroll({
@@ -564,17 +239,16 @@ export default function Home() {
   return (
     <div data-testid="home-page" className="overflow-x-hidden">
       <Seo
-        title="Ragnar: AI SEO Software, Plus Custom AI Automation"
-        description="WeHA builds AI software. Ragnar is your AI SEO director and his crew of specialists, on your own server. In pilot now. Custom AI automation too."
+        title={META_TITLE}
+        description={META_DESCRIPTION}
         path="/"
         jsonLd={graph([
           ORG,
           WEBSITE,
           webPage({
             path: "/",
-            name: "Ragnar: AI SEO Software, Plus Custom AI Automation | WeHA",
-            description:
-              "WeHA is a software company. Ragnar, our AI SEO director and his crew of specialists, runs on your own server and is now in pilot. We also build custom AI automations.",
+            name: `${META_TITLE} | WeHA`,
+            description: META_DESCRIPTION,
           }),
           faqPage(faqs),
           breadcrumb([{ name: "Home", path: "/" }], "/"),
@@ -597,7 +271,7 @@ export default function Home() {
             <Reveal>
               <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] uppercase">
                 <span className="h-1.5 w-1.5 rounded-full bg-weha-teal animate-pulse flex-shrink-0" />
-                <span className="text-weha-teal">We Help Automate</span>
+                <span className="text-weha-teal">Ragnar, by WeHA</span>
                 <span
                   className="text-weha-muted normal-case tracking-normal italic font-semibold transition-all duration-300"
                   style={{
@@ -617,20 +291,21 @@ export default function Home() {
                 data-cursor="hover"
               >
                 <span className="rounded-full px-2 py-0.5" style={{ background: "var(--weha-teal-soft)", color: "var(--weha-teal)" }}>New</span>
-                Ragnar is in pilot, now taking pilot partners <ArrowRight size={13} />
+                In pilot, taking partners <ArrowRight size={13} />
               </Link>
             </Reveal>
             <h1 className="weha-display text-5xl sm:text-7xl lg:text-[5.5rem] mt-6 text-weha-text leading-[1.02]">
               <MaskReveal delay={0.05}>Your SEO team,</MaskReveal>
-              <MaskReveal delay={0.13}>as software.</MaskReveal>
+              <MaskReveal delay={0.13}>on your own server.</MaskReveal>
               <MaskReveal delay={0.21}>
                 <span className="italic text-weha-teal">Meet Ragnar.</span>
               </MaskReveal>
             </h1>
             <Reveal delay={0.35}>
               <p className="mt-7 text-lg md:text-xl text-weha-muted max-w-xl leading-relaxed">
-                Ragnar, by WeHA: an AI SEO director and his crew of specialists, installed on
-                your own server. We also build custom AI automations.
+                Ragnar is an AI SEO director who leads eight AI specialists. They learn your business
+                from your own data, then audit, fix, write and measure every day. You approve what
+                matters.
               </p>
             </Reveal>
             <Reveal delay={0.45}>
@@ -646,10 +321,6 @@ export default function Home() {
                   </Link>
                 </Magnetic>
               </div>
-              <p className="mt-6 text-sm text-weha-faint pointer-events-auto" data-testid="hero-offers">
-                <Link to="/ai-seo-department" className="text-weha-teal hover:underline">Ragnar (AI SEO)</Link>{" "}
-                · Custom automation: Sales · Marketing · RevOps
-              </p>
             </Reveal>
           </div>
         </motion.div>
@@ -667,15 +338,28 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* INTEGRATION LOGO TICKER - tool fluency */}
-      <IntegrationStrip />
+      {/* STRIP UNDER HERO - where Ragnar gets you found (names, not logos) */}
+      <section
+        aria-label="Found on Google. Cited in AI answers."
+        data-testid="found-strip"
+        className="relative border-y border-weha-border bg-weha-surface/70 backdrop-blur-sm py-7 md:py-9 overflow-hidden"
+      >
+        <p className="text-center text-[0.7rem] md:text-xs font-semibold tracking-[0.22em] uppercase text-weha-faint mb-5">
+          Found on Google. Cited in AI answers.
+        </p>
+        <p className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-wrap justify-center gap-x-7 gap-y-2 text-sm md:text-[0.95rem] font-medium text-weha-muted">
+          {["Google Search", "Google AI Overviews", "ChatGPT", "Perplexity", "Gemini", "Claude"].map((n) => (
+            <span key={n} className="whitespace-nowrap">{n}</span>
+          ))}
+        </p>
+      </section>
 
-      {/* SECTION 2b · FLAGSHIP - the AI SEO Department */}
+      {/* SECTION 2b · RAGNAR - the daily brief */}
       <section className="section-solid relative py-24 md:py-32" data-testid="section-ai-seo">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid gap-12 lg:grid-cols-[1.1fr_1fr] items-center">
           <div>
             <Reveal>
-              <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">Our flagship · Ragnar, by WeHA</span>
+              <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">Ragnar, by WeHA</span>
               <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text">
                 A whole SEO team. <span className="italic text-weha-teal">On your own server.</span>
               </h2>
@@ -781,73 +465,76 @@ export default function Home() {
           </div>
           <Reveal delay={0.1}>
             <p className="mt-12 weha-display text-2xl md:text-4xl text-weha-text max-w-3xl leading-snug">
-              Different businesses. The same leak:{" "}
-              <span className="italic text-weha-teal">hours going into work a system should do.</span>
+              These are the jobs{" "}
+              <span className="italic text-weha-teal">Ragnar's crew does first.</span>
             </p>
           </Reveal>
         </div>
       </section>
       </ScrollSection>
 
-      {/* SECTION 5 · THE FLOW - flagship, over the network */}
+      {/* SECTION 5 · A DAY WITH RAGNAR - the flow, over the network */}
       <ScrollSection direction="left" settle depth={0.7} intensity={0.5}>
       <section className="relative section-glass py-24 md:py-32" data-testid="section-flow">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Reveal>
             <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">See it work</span>
-            <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text">Watch a business problem fix itself.</h2>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <p className="mt-5 text-weha-muted max-w-xl leading-relaxed">
-              Pick a flow. The first is Ragnar at work. The others are custom builds, showing what a
-              bottleneck looks like once it is automated.
-            </p>
-          </Reveal>
-          <Reveal delay={0.12}>
-            <div className="mt-8">
-              <TabSwitch
-                tabs={FLOWS.map((f) => ({ id: f.id, label: f.label }))}
-                active={activeTab}
-                onChange={setActiveTab}
-              />
-            </div>
+            <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text">A day with Ragnar.</h2>
           </Reveal>
           <div className="mt-14 md:mt-16">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.25, ease: EASE }}
-              >
-                <FlowDiagram steps={activeFlow.steps} replayKey={activeTab} />
-              </motion.div>
-            </AnimatePresence>
+            <FlowDiagram steps={RAGNAR_FLOW} replayKey="ragnar" />
+          </div>
+        </div>
+      </section>
+      </ScrollSection>
+
+      {/* SECTION 6 · MEET THE CREW */}
+      <ScrollSection direction="left" settle depth={0.5} intensity={0.45}>
+      <section className="section-glass relative section-surface border-y border-weha-border py-24 md:py-32" data-testid="section-crew">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <Reveal>
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">Meet the crew</span>
+            <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text">Eight specialists. One director.</h2>
+          </Reveal>
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {crew.map((c, i) => {
+              const Icon = c.icon;
+              return (
+                <Reveal key={c.title} delay={(i % 3) * 0.06}>
+                  <Link
+                    to="/ai-seo-department#crew"
+                    className="weha-card h-full p-6 flex items-start gap-4"
+                    data-cursor="hover"
+                    data-testid={`home-crew-${i + 1}`}
+                  >
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl" style={{ background: "var(--weha-teal-soft)" }}>
+                      <Icon size={20} className="text-weha-teal" />
+                    </span>
+                    <span>
+                      <span className="block weha-display text-xl text-weha-text">{c.title}</span>
+                      <span className="block mt-1 text-sm text-weha-muted leading-relaxed">{c.body}</span>
+                    </span>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
           <Reveal delay={0.1}>
-            <p className="mt-14 text-weha-muted max-w-2xl leading-relaxed">
-              Our custom builds run on your existing tools. Nothing to rip out, nothing new to learn.
+            <p className="mt-10 text-weha-muted max-w-2xl leading-relaxed">
+              Ragnar Solo: for smaller sites, one AI SEO executive covers the whole job.
             </p>
           </Reveal>
         </div>
       </section>
       </ScrollSection>
 
-      {/* SECTION 8 · WHO THIS IS FOR */}
+      {/* SECTION 8 · WHO RAGNAR IS FOR */}
       <ScrollSection direction="right" settle depth={0} intensity={0.35}>
       <section className="section-glass relative section-surface border-y border-weha-border py-24 md:py-32" data-testid="section-who">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Reveal>
-            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">Who this is for</span>
-            <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text">Built for modern businesses.</h2>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <p className="mt-5 text-weha-muted max-w-xl leading-relaxed">
-              If your leads, sales and delivery already happen online, custom automation compounds
-              fastest. And if customers find you through search, Ragnar works for every business
-              below.
-            </p>
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">Who Ragnar is for</span>
+            <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text">For businesses whose website brings in customers.</h2>
           </Reveal>
 
           {/* Grid of industry cards. Clicking a card opens a centered modal
@@ -871,7 +558,7 @@ export default function Home() {
                       {v.tag}
                     </span>
                     <h3 className="weha-display text-2xl mt-4 text-weha-text">{v.title}</h3>
-                    <p className="mt-4 text-weha-muted leading-relaxed flex-1">{v.body}</p>
+                    <p className="mt-4 text-weha-muted leading-relaxed flex-1">{v.hurts}</p>
                     <div className="mt-6">
                       <span className="btn-ghost" data-cursor="hover" data-testid={`industry-expand-${i}`}>
                         Expand <Plus size={15} />
@@ -882,19 +569,15 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="mt-6 rounded-2xl border border-dashed border-weha-border p-6 md:p-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="mt-6 rounded-2xl border border-dashed border-weha-border p-6 md:p-7">
               <p className="text-weha-muted leading-relaxed max-w-2xl">
-                A different business? The bottlenecks rhyme. If it is manual and it repeats, our engineers
-                can probably build for it. If you need to be found, that is Ragnar.
+                India, the United States and Canada. English only.
               </p>
-              <button type="button" onClick={openBooking} className="btn-ghost shrink-0" data-cursor="hover">
-                Talk to our engineers <ArrowRight size={15} />
-              </button>
             </div>
           </div>
 
           {/* Centered, viewport-fixed modal (portaled outside the transformed
-              section so it always sits dead-center — no scrolling needed). */}
+              section so it always sits dead-center, no scrolling needed). */}
           {createPortal(
             <AnimatePresence>
               {expandedIndustry !== null && [
@@ -947,68 +630,27 @@ export default function Home() {
                     </div>
 
                     <div className="mt-8 grid gap-9 md:gap-10 md:grid-cols-2">
-                      {/* Business use case */}
-                      <div>
-                        <div className="flex items-center gap-2.5">
-                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg" style={{ background: "var(--weha-teal-soft)", color: "var(--weha-teal)" }}>
-                            <Lightbulb size={16} />
-                          </span>
-                          <h4 className="text-xs font-semibold tracking-[0.18em] uppercase text-weha-faint">Business use case</h4>
-                        </div>
-                        <p className="mt-4 text-weha-muted leading-relaxed">{industries[expandedIndustry].useCase}</p>
-                      </div>
-
-                      {/* Painpoints */}
+                      {/* What hurts */}
                       <div>
                         <div className="flex items-center gap-2.5">
                           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg" style={{ background: "var(--weha-teal-soft)", color: "var(--weha-teal)" }}>
                             <AlertCircle size={16} />
                           </span>
-                          <h4 className="text-xs font-semibold tracking-[0.18em] uppercase text-weha-faint">Pain points our custom builds fix</h4>
+                          <h4 className="text-xs font-semibold tracking-[0.18em] uppercase text-weha-faint">What hurts</h4>
                         </div>
-                        <ul className="mt-4 space-y-3">
-                          {industries[expandedIndustry].painpoints.map((p) => (
-                            <li key={p} className="flex gap-3 text-weha-muted leading-relaxed">
-                              <span className="mt-2 h-1.5 w-1.5 rounded-full shrink-0" style={{ background: "var(--weha-teal)" }} />
-                              <span>{p}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        <p className="mt-4 text-weha-muted leading-relaxed">{industries[expandedIndustry].hurts}</p>
                       </div>
 
-                      {/* Departments / processes */}
+                      {/* What the crew does */}
                       <div>
                         <div className="flex items-center gap-2.5">
                           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg" style={{ background: "var(--weha-teal-soft)", color: "var(--weha-teal)" }}>
-                            <LayoutDashboard size={16} />
+                            <Users size={16} />
                           </span>
-                          <h4 className="text-xs font-semibold tracking-[0.18em] uppercase text-weha-faint">Processes our builds automate</h4>
+                          <h4 className="text-xs font-semibold tracking-[0.18em] uppercase text-weha-faint">What the crew does</h4>
                         </div>
-                        <div className="mt-4 flex flex-wrap gap-2">
-                          {industries[expandedIndustry].departments.map((d) => (
-                            <span key={d} className="rounded-lg border border-weha-border bg-weha-surface px-3 py-1.5 text-sm text-weha-text">
-                              {d}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
+                        <p className="mt-4 text-weha-muted leading-relaxed">{industries[expandedIndustry].crew}</p>
 
-                      {/* Tech stack */}
-                      <div>
-                        <div className="flex items-center gap-2.5">
-                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg" style={{ background: "var(--weha-teal-soft)", color: "var(--weha-teal)" }}>
-                            <Share2 size={16} />
-                          </span>
-                          <h4 className="text-xs font-semibold tracking-[0.18em] uppercase text-weha-faint">Typical tech stack</h4>
-                        </div>
-                        <div className="mt-4 flex flex-wrap gap-2.5">
-                          {industries[expandedIndustry].stack.map((s) => (
-                            <StackLogo key={s.name} {...s} />
-                          ))}
-                        </div>
-
-                        {/* CTA — kept here (below the logos) so it stays visible
-                            without scrolling to the very bottom of the modal. */}
                         <div className="mt-7">
                           <Magnetic>
                             <button
@@ -1019,9 +661,9 @@ export default function Home() {
                               }}
                               className="btn-teal"
                               data-cursor="hover"
-                              data-testid="industry-book-audit"
+                              data-testid="industry-book-pilot"
                             >
-                              Scope a custom build <ArrowRight size={15} />
+                              Join the Ragnar pilot <ArrowRight size={15} />
                             </button>
                           </Magnetic>
                         </div>
@@ -1037,85 +679,35 @@ export default function Home() {
       </section>
       </ScrollSection>
 
-      {/* SECTION 9 · SERVICES - Ways to work with us (moved below "Who this is for") */}
+      {/* SECTION 9 · PACKAGES */}
       <ScrollSection direction="left" settle depth={0.6} intensity={0.45}>
-      <section className="section-solid relative py-24 md:py-32" data-testid="section-services">
+      <section className="section-solid relative py-24 md:py-32" data-testid="section-packages">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Reveal>
-            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">Ways to work with us</span>
-            <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text">Software first. Custom builds when you need them.</h2>
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">Packages</span>
+            <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text">Three ways to install.</h2>
           </Reveal>
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {/* Card 1 - Ragnar */}
-            <Reveal>
-              <div className="weha-card p-7 h-full flex flex-col" data-cursor="hover" data-testid="home-way-ai-seo">
-                <span className="self-start rounded-full px-3 py-1 text-xs font-semibold" style={{ background: "var(--weha-teal)", color: "var(--weha-bg)" }}>
-                  Software · In pilot
-                </span>
-                <h3 className="weha-display text-2xl mt-5 text-weha-text">Ragnar, by WeHA</h3>
-                <p className="mt-3 text-weha-muted leading-relaxed flex-1">
-                  Your AI SEO director and his crew of specialists, on your own server. Choose Ragnar
-                  Solo, the full crew or a focused crew. Now taking pilot partners.
-                </p>
-                <Link to="/ai-seo-department" className="mt-6 inline-flex items-center gap-1.5 font-medium text-weha-teal" data-cursor="hover">
-                  Meet Ragnar <ArrowRight size={15} />
-                </Link>
-              </div>
-            </Reveal>
-            {/* Card 2 - the scoping call */}
-            <Reveal delay={0.08}>
-              <div className="weha-card p-7 h-full flex flex-col" data-cursor="hover">
-                <span className="self-start rounded-full px-3 py-1 text-xs font-semibold" style={{ background: "var(--weha-teal-soft)", color: "var(--weha-teal)" }}>
-                  Custom automation · Free
-                </span>
-                <h3 className="weha-display text-2xl mt-5 text-weha-text">The Scoping Call</h3>
-                <p className="mt-3 text-weha-muted leading-relaxed flex-1">
-                  A 30-minute call with our engineers. We map your most automatable workflows and maybe
-                  build one live on the call. You leave with a prioritized plan whether you build with
-                  us or not.
-                </p>
-                <div className="mt-6">
-                  <Magnetic>
-                    <button type="button" onClick={openBooking} className="btn-teal" data-cursor="hover">
-                      Book a scoping call <ArrowRight size={15} />
-                    </button>
-                  </Magnetic>
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {packages.map((k, i) => (
+              <Reveal key={k.title} delay={i * 0.08}>
+                <div className="weha-card p-7 h-full flex flex-col" data-cursor="hover">
+                  <h3 className="weha-display text-2xl text-weha-text">{k.title}</h3>
+                  <p className="mt-3 text-weha-muted leading-relaxed flex-1">{k.body}</p>
                 </div>
-              </div>
-            </Reveal>
-            {/* Card 3 - the custom build */}
-            <Reveal delay={0.16}>
-              <div className="weha-card p-7 h-full flex flex-col" data-cursor="hover">
-                <span className="self-start rounded-full px-3 py-1 text-xs font-semibold" style={{ background: "var(--weha-teal-soft)", color: "var(--weha-teal)" }}>
-                  Fixed scope
-                </span>
-                <h3 className="weha-display text-2xl mt-5 text-weha-text">The Custom Build</h3>
-                <p className="mt-3 text-weha-muted leading-relaxed flex-1">
-                  Our engineers take the workflows from your scoping call and ship them as working
-                  systems that you own. Scoped and priced before we start, so there are no surprise
-                  invoices.
-                </p>
-              </div>
-            </Reveal>
-            {/* Card 4 - ongoing support */}
-            <Reveal delay={0.24}>
-              <div className="weha-card p-7 h-full flex flex-col" data-cursor="hover">
-                <span className="self-start rounded-full px-3 py-1 text-xs font-semibold" style={{ background: "var(--weha-teal-soft)", color: "var(--weha-teal)" }}>
-                  Ongoing
-                </span>
-                <h3 className="weha-display text-2xl mt-5 text-weha-text">Ongoing Support</h3>
-                <p className="mt-3 text-weha-muted leading-relaxed flex-1">
-                  We keep your custom systems running, catch what breaks before you notice, and keep
-                  finding the next thing worth automating as you grow.
-                </p>
-              </div>
-            </Reveal>
+              </Reveal>
+            ))}
           </div>
+          <Reveal delay={0.1}>
+            <p className="mt-10 flex gap-3 text-sm text-weha-muted max-w-3xl leading-relaxed">
+              <Package size={16} className="mt-0.5 shrink-0 text-weha-teal" />
+              Add Local SEO to any package. Pricing comes with general release.
+            </p>
+          </Reveal>
         </div>
       </section>
       </ScrollSection>
 
-      {/* SECTION 10 · WHY WEHA - dark moment (strongest entrance) */}
+      {/* SECTION 10 · WHY RAGNAR - dark moment (strongest entrance) */}
       <ScrollSection direction="right" settle depth={1} intensity={0.6}>
       <section className="section-glass relative py-12 md:py-16 overflow-hidden" style={{ background: "#171614", "--weha-bg": "#171614", "--weha-text": "#f7f6f2" }}>
         <div
@@ -1128,24 +720,16 @@ export default function Home() {
             <div>
               <Reveal>
                 <span className="text-xs font-semibold tracking-[0.24em] uppercase" style={{ color: "#9b80e0" }}>
-                  The WeHA difference
+                  Why Ragnar
                 </span>
                 <h2 className="weha-display text-4xl md:text-5xl mt-3 text-[#f7f6f2] leading-[1.04]">
-                  Software you own.{" "}
-                  <span className="italic" style={{ color: "#9b80e0" }}>Changes you can undo.</span>
+                  Built to be trusted{" "}
+                  <span className="italic" style={{ color: "#9b80e0" }}>with your website.</span>
                 </h2>
               </Reveal>
-              <Reveal delay={0.12}>
-                <p className="mt-4 text-[0.95rem] md:text-base text-[#c9c5bd] leading-relaxed max-w-xl">
-                  Ragnar installs on your own server and learns from your own data. Every fact has a
-                  source, every site change is logged and can be undone, and your approver signs off
-                  on anything risky or public. Our custom builds follow the same rule: engineered
-                  properly and owned entirely by you.
-                </p>
-              </Reveal>
               <Reveal delay={0.18}>
-                <ul className="mt-5 grid gap-x-8 gap-y-3.5 sm:grid-cols-2">
-                  {whyWeha.map((t, i) => (
+                <ul className="mt-6 grid gap-x-8 gap-y-3.5 sm:grid-cols-2">
+                  {whyRagnar.map((t, i) => (
                     <li key={i} className="flex gap-3">
                       <span
                         className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg mt-0.5"
@@ -1216,65 +800,41 @@ export default function Home() {
                     <ShieldCheck size={26} />
                   </span>
                   <p className="weha-display text-2xl md:text-[1.7rem] mt-4 text-[#f7f6f2] leading-tight">
-                    Yours to keep,
+                    Your server.
                   </p>
                   <p className="weha-display text-2xl md:text-[1.7rem] italic leading-tight" style={{ color: "#9b80e0" }}>
-                    from day one.
+                    Your data.
                   </p>
                   <span className="mt-1 h-px w-10" style={{ background: "rgba(155,128,224,0.4)" }} />
                   <p className="mt-1 text-sm text-[#c9c5bd] leading-snug">
-                    Your data stays on your server, your code and accounts stay yours, and we put the scope in writing.
+                    Your data and conversations stay with you.
                   </p>
                 </div>
               </div>
             </Reveal>
           </div>
-
-          {/* Proof row */}
-          <div
-            className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-y-7 border-t pt-8"
-            style={{ borderColor: "rgba(155,128,224,0.15)" }}
-          >
-            {stats.map((s, i) => (
-              <Reveal key={s.label} delay={i * 0.06}>
-                <div className={i > 0 ? "sm:border-l sm:pl-8" : "sm:pl-0"} style={i > 0 ? { borderColor: "rgba(155,128,224,0.15)" } : undefined}>
-                  <p className="weha-display text-4xl md:text-5xl" style={{ color: "#9b80e0" }}>
-                    <CountUp value={s.value} suffix={s.suffix} text={s.text} />
-                  </p>
-                  <p className="mt-2 text-[#c9c5bd]">{s.label}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
       </ScrollSection>
 
-      {/* SECTION · THE COST - agitation (moved above FAQ) */}
-      <ScrollSection direction="right" settle depth={0} intensity={0.35}>
-      <section className="section-surface border-y border-weha-border py-24 md:py-32" data-testid="section-cost">
+      {/* SECTION 10b · WHERE RAGNAR IS TODAY */}
+      <ScrollSection direction="left" settle depth={0.5} intensity={0.45}>
+      <section className="section-glass relative section-surface border-y border-weha-border py-24 md:py-32" data-testid="section-roadmap">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Reveal>
-            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">The real cost</span>
-            <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text">Small leaks. Serious math.</h2>
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">Roadmap</span>
+            <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text">Where Ragnar is today.</h2>
           </Reveal>
-          <Reveal delay={0.08}>
-            <p className="mt-5 text-weha-muted max-w-xl leading-relaxed">
-              A few hours here, a couple of people there. Slide to see what the manual work adds up
-              to in a year.
-            </p>
-          </Reveal>
-          <Reveal delay={0.14}>
-            <div className="mt-10">
-              <CostSlider footnote="Based on your inputs. Most teams underestimate by half." />
-            </div>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-12 weha-display text-2xl md:text-4xl text-weha-text max-w-3xl leading-snug">
-              That is not a headcount problem. That is a{" "}
-              <span className="italic text-weha-teal">systems problem.</span> And systems can be built.
-            </p>
-          </Reveal>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {roadmap.map((k, i) => (
+              <Reveal key={k.title} delay={(i % 3) * 0.06}>
+                <div className="weha-card h-full p-7" data-cursor="hover">
+                  <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">{k.title}</span>
+                  <p className="mt-3 text-weha-muted leading-relaxed">{k.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
       </ScrollSection>
@@ -1337,13 +897,12 @@ export default function Home() {
         <div className="max-w-7xl mx-auto rounded-3xl px-8 py-16 md:px-16 md:py-24 relative overflow-hidden" style={{ background: "var(--weha-teal)" }}>
           <Reveal>
             <h2 className="weha-display text-4xl md:text-6xl text-white max-w-3xl leading-[1.05]">
-              Meet Ragnar. Join the pilot.
+              Want an AI SEO director on your server?
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 text-white/85 text-lg max-w-2xl leading-relaxed">
-              Ragnar is in pilot, running first on our own website. We are taking pilot partners in
-              India, the United States and Canada. Need a custom automation? Ask on the same call.
+              Apply for a pilot place. We will tell you if it fits, and what Ragnar would work on first.
             </p>
           </Reveal>
           <Reveal delay={0.18}>

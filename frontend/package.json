@@ -72,18 +72,9 @@
     "source": "build",
     "include": [
       "/",
-      "/custom-automation",
-      "/audit",
-      "/readiness-check",
       "/ai-seo-department",
-      "/ai-workforce",
-      "/success-stories",
       "/about",
       "/contact",
-      "/resources",
-      "/resources/workbooks",
-      "/resources/workflow-automations",
-      "/resources/ebooks",
       "/privacy-policy",
       "/terms-of-service"
     ],

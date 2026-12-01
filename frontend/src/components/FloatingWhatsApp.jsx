@@ -1,8 +1,8 @@
-// Brand-violet floating WhatsApp button — bottom-right, all pages.
+// Brand-violet floating WhatsApp button: bottom-right, all pages.
 // Opens chat with +91 81808 61084 in a new tab.
 const WHATSAPP_NUMBER = "918180861084";
 const WHATSAPP_PREFILL =
-  "Hi WeHA, I'd like to learn about Ragnar and your custom AI automation.";
+  "Hi WeHA, I'd like to know about the Ragnar pilot.";
 
 export default function FloatingWhatsApp() {
   const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_PREFILL)}`;
@@ -15,7 +15,7 @@ export default function FloatingWhatsApp() {
       aria-label="Chat with WeHA on WhatsApp"
       className="fixed bottom-5 right-5 md:bottom-6 md:right-6 z-[120] group inline-flex items-center gap-2 outline-none focus-visible:ring-4 focus-visible:ring-weha-teal/30 rounded-full"
     >
-      {/* Tooltip pill — desktop only */}
+      {/* Tooltip pill: desktop only */}
       <span className="hidden md:inline-flex items-center text-sm font-medium rounded-full px-4 py-2 bg-weha-bg/95 backdrop-blur-sm border border-weha-border text-weha-text shadow-md opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all duration-300 pointer-events-none">
         Chat on WhatsApp
       </span>
@@ -31,7 +31,7 @@ export default function FloatingWhatsApp() {
           className="weha-whatsapp-pulse absolute inset-0 rounded-full"
           style={{ backgroundColor: "var(--weha-teal)" }}
         />
-        {/* WhatsApp icon (currentColor → white) */}
+        {/* WhatsApp icon (currentColor, white) */}
         <svg
           viewBox="0 0 32 32"
           width="28"

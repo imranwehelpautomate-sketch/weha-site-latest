@@ -1,5 +1,4 @@
 import Reveal from "@/components/Reveal";
-import PlaybookLeadForm from "@/components/PlaybookLeadForm";
 import NetworkScene from "@/three/NetworkScene";
 
 export default function PageHero({
@@ -7,16 +6,10 @@ export default function PageHero({
   title,
   subtitle,
   italicWord,
-  showForm = true,
-  formHeading,
-  formSubheading,
-  formTestid = "hero-lead-form",
-  formSource = "page-hero",
-  formDownloadUrl,
   rightSlot,
   ctaSlot,
 }) {
-  const hasRight = showForm || !!rightSlot;
+  const hasRight = !!rightSlot;
   return (
     <section className="relative pt-32 md:pt-40 pb-16 md:pb-24 min-h-[72vh] flex items-center overflow-hidden">
       {/* 3D network is confined to the hero on inner pages */}
@@ -57,17 +50,7 @@ export default function PageHero({
           )}
         </div>
 
-        {showForm ? (
-          <Reveal delay={0.2}>
-            <PlaybookLeadForm
-              heading={formHeading || "Get the AI Transformation Playbook"}
-              subheading={formSubheading}
-              testid={formTestid}
-              source={formSource}
-              downloadUrl={formDownloadUrl}
-            />
-          </Reveal>
-        ) : rightSlot ? (
+        {rightSlot ? (
           <Reveal delay={0.2}>{rightSlot}</Reveal>
         ) : null}
       </div>

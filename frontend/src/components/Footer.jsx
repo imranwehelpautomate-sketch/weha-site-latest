@@ -5,51 +5,38 @@ import IndiaFlag from "@/components/IndiaFlag";
 import { openCookiePreferences } from "@/components/CookieConsent";
 import { useBooking } from "@/context/BookingContext";
 
-// Placeholder — replace with the real company LinkedIn URL.
+// Placeholder: replace with the real company LinkedIn URL.
 const LINKEDIN_URL = "https://www.linkedin.com/company/we-help-automate";
 const CONTACT_EMAIL = "hello@wehelpautomate.com";
 
 // Footer marquee words; even items are filled with the brand colour.
-const MARQUEE = ["We Help Automate", "Ragnar", "AI SEO Software", "Custom Automation", "AI Workforce"];
+const MARQUEE = ["We Help Automate", "Ragnar", "AI SEO Software", "Your Own Server", "Go Ragnar"];
 
-// Offer cards. The first is the flagship and renders tall and filled.
-const offers = [
-  {
-    to: "/ai-seo-department",
-    id: "ai-seo-department",
-    title: "Ragnar, by WeHA",
-    body: "Your AI SEO director and his crew of specialists, installed on your own server and trained on your data. Ragnar sends you a brief every day. You approve what goes live.",
-    cta: "Meet Ragnar",
-  },
-  { to: "/custom-automation", title: "Sales Automation", body: "Custom builds: leads routed, followed up and logged without anyone copying notes.", cta: "See Sales" },
-  { to: "/custom-automation", title: "Marketing Automation", body: "Custom builds: campaigns, content and reporting that run on a schedule.", cta: "See Marketing" },
-  { to: "/custom-automation", title: "RevOps Automation", body: "Custom builds: one clean pipeline, tidy CRM data and reports that build themselves.", cta: "See RevOps" },
-  { to: "/ai-workforce", title: "AI Workforce", body: "AI agents that take on the repeat work across your team.", cta: "See AI Workforce" },
-];
+// The one offer: Ragnar.
+const offer = {
+  to: "/ai-seo-department",
+  title: "Ragnar, by WeHA",
+  body: "An AI SEO director and eight specialists, on your own server. In pilot.",
+  cta: "Join the pilot",
+};
 
 const columns = [
   {
-    heading: "Start Here",
+    heading: "Ragnar",
     links: [
-      { to: "/audit", label: "Scoping Call", id: "free-ai-audit" },
-      { to: "/readiness-check", label: "Readiness Check" },
-      { to: "/contact", label: "Contact" },
-    ],
-  },
-  {
-    heading: "Resources",
-    links: [
-      { to: "/resources/workbooks", label: "Workbooks" },
-      { to: "/resources/workflow-automations", label: "Workflow Automations" },
-      { to: "/resources/ebooks", label: "Ebooks" },
+      { to: "/ai-seo-department", label: "How it works" },
+      { to: "/ai-seo-department", label: "The crew" },
+      { to: "/ai-seo-department", label: "Packages" },
+      { to: "/contact", label: "Join the pilot" },
     ],
   },
   {
     heading: "Company",
     links: [
       { to: "/about", label: "About" },
-      { to: "/custom-automation", label: "Custom Automation", id: "services" },
-      { to: "/success-stories", label: "Success Stories" },
+      { to: "/contact", label: "Contact" },
+      { to: "/privacy-policy", label: "Privacy Policy" },
+      { to: "/terms-of-service", label: "Terms of Service" },
     ],
   },
 ];
@@ -75,8 +62,7 @@ export default function Footer() {
           </h2>
           <div>
             <p className="text-weha-muted leading-relaxed">
-              Fewer tools to babysit, fewer tasks done by hand. Ragnar is in pilot and we are taking pilot
-              partners now.
+              Ragnar is in pilot and we are taking pilot partners now.
             </p>
             <button
               type="button"
@@ -85,44 +71,30 @@ export default function Footer() {
               data-cursor="hover"
               className="btn-teal mt-5"
             >
-              Join the Ragnar Pilot
+              Join the pilot
             </button>
           </div>
         </div>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="footer-offers">
-          {offers.map((o, i) => {
-            const flag = i === 0;
-            return (
-              <li key={o.title} className={flag ? "sm:row-span-2" : ""}>
-                <Link
-                  to={o.to}
-                  data-testid={`footer-offer-${o.id || slug(o.title)}`}
-                  data-cursor="hover"
-                  className={`group flex h-full flex-col gap-2 rounded-2xl border p-6 transition-[transform,border-color] duration-200 motion-safe:hover:-translate-y-1 ${
-                    flag
-                      ? "border-weha-pop bg-weha-pop text-weha-bg"
-                      : "border-weha-border bg-weha-elevated hover:border-weha-pop"
-                  }`}
-                >
-                  {flag && (
-                    <span className="text-xs font-semibold tracking-widest uppercase opacity-75">Flagship</span>
-                  )}
-                  <span className={flag ? "weha-display text-3xl md:text-4xl leading-tight" : "font-semibold text-weha-text"}>
-                    {o.title}
-                  </span>
-                  <span className={`text-sm leading-relaxed ${flag ? "opacity-90" : "text-weha-muted"}`}>{o.body}</span>
-                  <span className={`mt-auto pt-2 inline-flex items-center gap-1 text-sm font-semibold ${flag ? "" : "text-weha-pop"}`}>
-                    {o.cta}
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <div className="mt-12" data-testid="footer-offers">
+          <Link
+            to={offer.to}
+            data-testid="footer-offer-ai-seo-department"
+            data-cursor="hover"
+            className="group flex h-full flex-col gap-2 rounded-2xl border p-6 transition-[transform,border-color] duration-200 motion-safe:hover:-translate-y-1 border-weha-pop bg-weha-pop text-weha-bg"
+            onClick={(e) => { e.preventDefault(); openBooking(); }}
+          >
+            <span className="text-xs font-semibold tracking-widest uppercase opacity-75">In pilot</span>
+            <span className="weha-display text-3xl md:text-4xl leading-tight">{offer.title}</span>
+            <span className="text-sm leading-relaxed opacity-90">{offer.body}</span>
+            <span className="mt-auto pt-2 inline-flex items-center gap-1 text-sm font-semibold">
+              {offer.cta}
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </Link>
+        </div>
 
-        <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.4fr]">
+        <div className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr]">
           <div>
             <div className="text-weha-text">
               {/* Mobile: full-name → "We | HA" morph intro */}
@@ -135,7 +107,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-5 text-weha-muted max-w-xs text-base leading-relaxed">
-              AI software that takes the busywork off your team.
+              Ragnar, your AI SEO director, and his crew of specialists.
             </p>
             <div className="mt-6 flex items-center gap-3">
               <a
@@ -164,7 +136,7 @@ export default function Footer() {
               <p className="text-xs font-semibold tracking-widest uppercase text-weha-faint mb-4">{c.heading}</p>
               <ul className="space-y-3">
                 {c.links.map((n) => (
-                  <li key={n.to}>
+                  <li key={n.label}>
                     <Link
                       to={n.to}
                       data-testid={`footer-nav-${n.id || slug(n.label)}`}
@@ -179,11 +151,9 @@ export default function Footer() {
           ))}
 
           <div>
-            <p className="text-xs font-semibold tracking-widest uppercase text-weha-faint mb-4">Where We Work</p>
+            <p className="text-xs font-semibold tracking-widest uppercase text-weha-faint mb-4">Head office</p>
             <p className="text-weha-muted leading-relaxed">
-              We Work Amanora Crest, 4th floor, Amanora Town Centre, Amanora Park Town, Hadapsar, 411 028.
-              <br />
-              Pune, Maharashtra, India.
+              Pune, India. Serving India, the United States and Canada.
             </p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}

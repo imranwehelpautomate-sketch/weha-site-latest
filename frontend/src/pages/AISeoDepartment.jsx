@@ -1,7 +1,5 @@
-import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  ArrowUpRight,
   Compass,
   ClipboardList,
   Users,
@@ -74,7 +72,7 @@ const openBook = [
   { icon: Scale, title: "Debates, settled in writing", body: "When specialists disagree, the Manager runs a fair debate and records the decision and the reasons in a decision log." },
   { icon: BookOpen, title: "A knowledge base you can correct", body: "See every fact the team knows about your business, where it came from, and fix anything that is wrong." },
   { icon: Lightbulb, title: "What we learned, every week", body: "A weekly note on what the team learned about your market, your customers and what worked." },
-  { icon: Undo2, title: "Every site change can be undone", body: "On WordPress the Ragnar plugin applies approved changes, logs each one and can undo it. On other platforms you get change packs, and a re-crawl confirms they went live." },
+  { icon: Undo2, title: "Every site change can be undone", body: "On WordPress, the Ragnar plugin applies approved changes, logs each one and can undo it. On other sites, changes arrive as a Git pull request or through your platform's connection. A re-crawl confirms each change went live." },
 ];
 
 const packages = [
@@ -102,7 +100,7 @@ export default function AISeoDepartment() {
     <div data-testid="ai-seo-department-page" className="overflow-x-hidden">
       <Seo
         title="Ragnar, by WeHA | AI SEO Software on Your Server"
-        description="Ragnar is software built by WeHA: an AI SEO director and nine AI specialists that install on your own server and run every day. In pilot now."
+        description="Ragnar is AI SEO software from WeHA: an AI SEO director and eight AI specialists that install on your own server and run every day. In pilot now."
         path="/ai-seo-department"
         jsonLd={graph([
           ORG,
@@ -111,7 +109,7 @@ export default function AISeoDepartment() {
             path: "/ai-seo-department",
             name: "Ragnar, by WeHA | AI SEO Software on Your Server",
             description:
-              "Ragnar is AI SEO software from WeHA: a team of nine AI roles led by Ragnar, an AI Director, installed on your own server and trained on your own data.",
+              "Ragnar is AI SEO software from WeHA: an AI SEO director and eight AI specialists, installed on your own server and trained on your own data.",
           }),
           {
             "@type": "SoftwareApplication",
@@ -121,7 +119,7 @@ export default function AISeoDepartment() {
             operatingSystem: "Runs on the customer's own server",
             publisher: { "@id": `${SITE}/#organization` },
             description:
-              "AI SEO software: a virtual SEO department of AI specialists that runs on the client's own server, is trained on the client's own data, and asks the client's approver before plans, risky changes and public content.",
+              "AI SEO software: an AI SEO director and eight AI specialists that run on the client's own server, are trained on the client's own data, and ask the client's approver before plans, risky changes and public content.",
             areaServed: ["India", "United States", "Canada"],
             url: `${SITE}/ai-seo-department`,
           },
@@ -137,8 +135,8 @@ export default function AISeoDepartment() {
         kicker="Ragnar, by WeHA · in pilot, taking partners"
         title="An AI SEO director."
         italicWord="On your own server."
-        subtitle="Ragnar is software we build and license. It installs on your server and runs every day. A team of nine AI roles led by Ragnar, trained on your own data. It is not an agency retainer. You approve what matters."
-        showForm={false}
+        subtitle="Ragnar is software we build and license. It installs on your server and runs every day: Ragnar leads eight AI specialists, all trained on your own data. It is not an agency retainer. You approve what matters."
+
         ctaSlot={
           <div className="flex flex-wrap gap-3">
             <Magnetic>
@@ -146,13 +144,19 @@ export default function AISeoDepartment() {
                 Apply for a pilot place <ArrowRight size={15} />
               </button>
             </Magnetic>
-            <Link to="/success-stories" className="btn-ghost" data-cursor="hover">
-              See our custom builds <ArrowUpRight size={15} />
-            </Link>
+            <button
+              type="button"
+              onClick={() => document.getElementById("daily-brief")?.scrollIntoView({ behavior: "smooth", block: "center" })}
+              className="btn-ghost"
+              data-cursor="hover"
+              data-testid="seo-hero-brief"
+            >
+              Read the daily brief <ArrowRight size={15} />
+            </button>
           </div>
         }
         rightSlot={
-          <div className="weha-card p-6 md:p-7">
+          <div id="daily-brief" className="weha-card p-6 md:p-7">
             <div className="flex items-center gap-2">
               <span className="grid h-9 w-9 place-items-center rounded-xl" style={{ background: "var(--weha-teal-soft)" }}>
                 <Compass size={18} className="text-weha-teal" />
@@ -202,8 +206,8 @@ export default function AISeoDepartment() {
               <div className="mt-12 weha-card p-7 max-w-3xl" data-testid="seo-builder">
                 <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">Who builds Ragnar</span>
                 <p className="mt-3 text-sm text-weha-muted leading-relaxed">
-                  WeHA is a software company building AI products, founded by Imran Shaikh. Ragnar is our
-                  flagship. We also build custom automations for teams that need their own.
+                  WeHA is an AI product company in Pune, India, founded by Imran Shaikh. Ragnar is what we
+                  build.
                 </p>
               </div>
             </Reveal>
@@ -213,12 +217,12 @@ export default function AISeoDepartment() {
 
       {/* SECTION 2 · THE TEAM */}
       <ScrollSection direction="left" settle depth={0.5} intensity={0.45}>
-        <section className="section-glass relative section-surface border-y border-weha-border py-24 md:py-32" data-testid="seo-team">
+        <section id="crew" className="section-glass relative section-surface border-y border-weha-border py-24 md:py-32" data-testid="seo-team">
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <Reveal>
               <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">Meet the crew</span>
               <h2 className="weha-display text-3xl md:text-5xl mt-3 text-weha-text max-w-3xl">
-                Nine specialists. One director.
+                Eight specialists. One director.
               </h2>
             </Reveal>
             <Reveal delay={0.08}>

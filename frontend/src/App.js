@@ -14,18 +14,9 @@ import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import CookieConsent from "@/components/CookieConsent";
 import { PAGE_TRANSITION } from "@/lib/motion";
 import Home from "@/pages/Home";
-import Services from "@/pages/Services";
-import Audit from "@/pages/Audit";
-import ReadinessCheck from "@/pages/ReadinessCheck";
-import AIWorkforce from "@/pages/AIWorkforce";
 import AISeoDepartment from "@/pages/AISeoDepartment";
-import Work from "@/pages/Work";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
-import Resources from "@/pages/Resources";
-import ResourceWorkbooks from "@/pages/ResourceWorkbooks";
-import ResourceWorkflows from "@/pages/ResourceWorkflows";
-import ResourceEbooks from "@/pages/ResourceEbooks";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
 import NotFound from "@/pages/NotFound";
@@ -56,22 +47,15 @@ function AnimatedRoutes() {
       >
         <Routes location={location}>
           <Route path="/" element={<Home />} />
-          <Route path="/custom-automation" element={<Services />} />
-          <Route path="/services" element={<Navigate to="/custom-automation" replace />} />
-          <Route path="/audit" element={<Audit />} />
-          <Route path="/readiness-check" element={<ReadinessCheck />} />
           <Route path="/ai-seo-department" element={<AISeoDepartment />} />
-          <Route path="/ai-workforce" element={<AIWorkforce />} />
-          <Route path="/success-stories" element={<Work />} />
-          <Route path="/work" element={<Navigate to="/success-stories" replace />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/resources" element={<Resources />} />
-          <Route path="/resources/workbooks" element={<ResourceWorkbooks />} />
-          <Route path="/resources/workflow-automations" element={<ResourceWorkflows />} />
-          <Route path="/resources/ebooks" element={<ResourceEbooks />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/terms-of-service" element={<TermsOfService />} />
+          {/* D730: parked pages (branch parked/services) send old links to their Ragnar-era home */}
+          {[["/services","/ai-seo-department"],["/custom-automation","/ai-seo-department"],["/ai-workforce","/ai-seo-department"],["/audit","/contact"],["/readiness-check","/contact"],["/success-stories","/"],["/work","/"],["/resources/*","/"]].map(([from, to]) => (
+            <Route key={from} path={from} element={<Navigate to={to} replace />} />
+          ))}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.main>

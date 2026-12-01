@@ -1,152 +1,18 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon, ArrowRight, ChevronDown, BookOpen, Workflow, FileText, Gauge, Sparkles } from "lucide-react";
+import { Menu, X, Sun, Moon, ArrowRight } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
 import { useBooking } from "@/context/BookingContext";
-import { EASE } from "@/lib/motion";
 import Magnetic from "@/components/Magnetic";
 import Logo from "@/components/Logo";
 
 const links = [
   { to: "/", label: "Home" },
-  { to: "/about", label: "About" },
-  { to: "/custom-automation", label: "Custom Automation", id: "services" },
   { to: "/ai-seo-department", label: "Ragnar", id: "ai-seo" },
-  { to: "/ai-workforce", label: "AI Workforce" },
-  { to: "/success-stories", label: "Success Stories" },
-  { to: "/resources", label: "Resources" },
+  { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
-
-const RESOURCE_CHILDREN = [
-  {
-    key: "audit",
-    to: "/audit",
-    icon: Sparkles,
-    title: "Scoping Call Walkthrough",
-    desc: "See exactly how the free 30-minute scoping call works.",
-  },
-  {
-    key: "readiness",
-    to: "/readiness-check",
-    icon: Gauge,
-    title: "Automation Readiness Check",
-    desc: "Six questions, two minutes, an honest score.",
-  },
-  {
-    key: "workbooks",
-    to: "/resources/workbooks",
-    icon: BookOpen,
-    title: "Workbooks",
-    desc: "Printable worksheets to find what to automate first.",
-  },
-  {
-    key: "workflows",
-    to: "/resources/workflow-automations",
-    icon: Workflow,
-    title: "Workflow Automations",
-    desc: "Ready-to-import n8n templates for your stack.",
-  },
-  {
-    key: "ebooks",
-    to: "/resources/ebooks",
-    icon: FileText,
-    title: "eBooks",
-    desc: "Practical guides on automating your business.",
-  },
-];
-
-function ResourcesMenu() {
-  const [open, setOpen] = useState(false);
-  const wrapRef = useRef(null);
-  const timer = useRef(null);
-
-  const openNow = () => {
-    if (timer.current) clearTimeout(timer.current);
-    setOpen(true);
-  };
-  const closeSoon = () => {
-    timer.current = setTimeout(() => setOpen(false), 120);
-  };
-
-  useEffect(() => {
-    const onKey = (e) => { if (e.key === "Escape") setOpen(false); };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, []);
-
-  return (
-    <div
-      ref={wrapRef}
-      className="relative"
-      onMouseEnter={openNow}
-      onMouseLeave={closeSoon}
-      onBlur={(e) => { if (!wrapRef.current?.contains(e.relatedTarget)) setOpen(false); }}
-    >
-      <NavLink
-        to="/resources"
-        data-testid="nav-resources"
-        onFocus={openNow}
-        aria-haspopup="true"
-        aria-expanded={open}
-        className={({ isActive }) =>
-          `relative text-sm font-medium transition-colors duration-200 hover:text-weha-teal ${
-            isActive ? "text-weha-teal" : "text-weha-text"
-          }`
-        }
-      >
-        {({ isActive }) => (
-          <span className="relative inline-flex items-center gap-1 pb-1">
-            Resources
-            <ChevronDown size={14} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
-            {isActive && (
-              <span className="absolute left-0 -bottom-[1px] h-[2px] w-full bg-weha-teal rounded-full" />
-            )}
-          </span>
-        )}
-      </NavLink>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: 0.18, ease: EASE }}
-            className="absolute left-1/2 top-full z-50 w-[330px] -translate-x-1/2 pt-3"
-            data-testid="resources-dropdown"
-          >
-            <div className="rounded-xl border border-weha-border bg-weha-bg p-2 shadow-xl">
-              {RESOURCE_CHILDREN.map((c) => {
-                const Icon = c.icon;
-                return (
-                  <NavLink
-                    key={c.to}
-                    to={c.to}
-                    onClick={() => setOpen(false)}
-                    data-testid={`resources-dropdown-${c.key}`}
-                    className="group flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-weha-teal-soft"
-                  >
-                    <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-weha-teal-soft text-weha-teal">
-                      <Icon size={18} />
-                    </span>
-                    <span>
-                      <span className="block text-sm font-semibold text-weha-text transition-colors group-hover:text-weha-teal">
-                        {c.title}
-                      </span>
-                      <span className="mt-0.5 block text-xs leading-snug text-weha-muted">{c.desc}</span>
-                    </span>
-                  </NavLink>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
 
 export default function Header() {
   const { theme, toggle } = useTheme();
@@ -197,7 +63,6 @@ export default function Header() {
 
         <nav className="hidden md:flex items-center gap-5 lg:gap-7">
           {links.map((l) => {
-            if (l.label === "Resources") return <ResourcesMenu key={l.to} />;
             return (
               <NavLink
                 key={l.to}
@@ -269,7 +134,7 @@ export default function Header() {
 
           <Magnetic strength={0.3} className="hidden sm:inline-flex">
             <Link to="/contact" className="btn-teal text-[0.8rem] px-4 py-2.5 md:text-[0.95rem] md:px-[1.6rem] md:py-[0.85rem]" data-testid="header-cta" data-cursor="hover" onClick={(e) => { e.preventDefault(); openBooking(); }}>
-              Join the Ragnar Pilot <ArrowRight size={16} />
+              Join the pilot <ArrowRight size={16} />
             </Link>
           </Magnetic>
 
@@ -293,40 +158,6 @@ export default function Header() {
       >
         <div className="px-6 pt-4 pb-4 flex flex-col gap-1">
           {links.map((l, i) => {
-            if (l.label === "Resources") {
-              return (
-                <div key={l.to} className="border-b border-weha-border">
-                  <NavLink
-                    to={l.to}
-                    onClick={() => setOpen(false)}
-                    data-testid="mobile-nav-resources"
-                    className={({ isActive }) =>
-                      `weha-display text-xl py-1.5 block ${isActive ? "text-weha-teal" : "text-weha-text"}`
-                    }
-                  >
-                    Resources
-                  </NavLink>
-                  <div className="pb-2 pl-2 flex flex-col gap-0.5">
-                    {RESOURCE_CHILDREN.map((c) => {
-                      const Icon = c.icon;
-                      return (
-                        <NavLink
-                          key={c.to}
-                          to={c.to}
-                          onClick={() => setOpen(false)}
-                          data-testid={`mobile-nav-resources-${c.key}`}
-                          className={({ isActive }) =>
-                            `flex items-center gap-3 py-1 text-sm ${isActive ? "text-weha-teal" : "text-weha-muted"}`
-                          }
-                        >
-                          <Icon size={15} className="text-weha-teal" /> {c.title}
-                        </NavLink>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            }
             return (
               <NavLink
                 key={l.to}
@@ -351,7 +182,7 @@ export default function Header() {
             className="btn-teal mt-3 justify-center"
             data-testid="mobile-cta"
           >
-            Join the Ragnar Pilot <ArrowRight size={16} />
+            Join the pilot <ArrowRight size={16} />
           </Link>
         </div>
       </div>

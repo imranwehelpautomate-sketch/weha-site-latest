@@ -1,7 +1,7 @@
 {
   "name": "We Help Automate",
   "short_name": "WeHA",
-  "description": "AI automation that runs itself, built on the tools you already use.",
+  "description": "Ragnar, your AI SEO director, and his crew of specialists, on your own server.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

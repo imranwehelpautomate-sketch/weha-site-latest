@@ -3,10 +3,10 @@ import * as THREE from "three";
 import { useTheme } from "@/context/ThemeContext";
 
 const TOOLS = [
-  "n8n", "Make", "Zapier", "Claude", "OpenAI", "Gemini",
-  "LangChain", "CrewAI", "AutoGen", "LlamaIndex", "Hermes Agent",
-  "WhatsApp", "HubSpot", "Airtable", "Xero", "DocuSign",
-  "Apify", "Apollo", "Clay", "Pinecone", "Supabase", "Cloudflare", "Slack", "Notion",
+  "Google Search", "AI Overviews", "ChatGPT", "Perplexity", "Gemini", "Claude",
+  "Copilot", "Bing", "Schema", "Sitemap", "Core Web Vitals", "Backlinks",
+  "Search Console", "Crawl", "Index", "robots.txt", "llms.txt", "Internal Links",
+  "Meta Titles", "Alt Text", "Canonical", "Hreflang", "Featured Snippets", "Page Speed",
 ];
 
 const PALETTE = {
@@ -70,7 +70,7 @@ function makeChip(label, theme) {
 }
 
 /**
- * NetworkScene — the animated tool-network backdrop.
+ * NetworkScene: the animated search-network backdrop.
  *
  * Props:
  *   contained: when true the canvas is absolutely positioned and sized to its

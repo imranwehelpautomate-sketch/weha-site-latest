@@ -12,35 +12,35 @@ const SECTIONS = [
     n: 1,
     heading: "Agreement to Terms",
     paras: [
-      'By accessing or using the services provided by We Help Automate ("Company," "we," "us"), you agree to be bound by these Terms of Service. If you do not agree, do not use our services.',
+      'By accessing or using the software and website provided by We Help Automate ("Company," "we," "us"), you agree to be bound by these Terms of Service. If you do not agree, do not use our software.',
     ],
   },
   {
     n: 2,
-    heading: "Services",
+    heading: "Software",
     paras: [
-      "We Help Automate builds software products and custom AI automations for businesses. Software products such as Ragnar may carry their own licence terms, which apply in addition to these Terms. The scope of work for each engagement is defined in a separate Statement of Work or service agreement.",
+      "We Help Automate builds software products for businesses, starting with Ragnar. Ragnar may carry its own licence terms, which apply in addition to these Terms. The scope of each pilot or licence is defined in a separate pilot or licence agreement.",
     ],
   },
   {
     n: 3,
     heading: "Client Obligations",
     paras: [
-      "You agree to: provide accurate and complete information; grant reasonable access to systems and data necessary for service delivery; make timely payments as outlined in your service agreement; designate a point of contact for communications.",
+      "You agree to: provide accurate and complete information; grant reasonable access to systems and data necessary to install and run Ragnar; make timely payments as outlined in your pilot or licence agreement; designate a point of contact for communications.",
     ],
   },
   {
     n: 4,
     heading: "Intellectual Property",
     paras: [
-      "Unless otherwise stated in a service agreement: custom work product created specifically for you is assigned to you upon full payment; pre-existing tools, frameworks, and methodologies remain the property of We Help Automate; we retain the right to use general knowledge and techniques gained during engagements.",
+      "Unless otherwise stated in a pilot or licence agreement: work product created specifically for you is assigned to you upon full payment; pre-existing tools, frameworks, and methodologies remain the property of We Help Automate; we retain the right to use general knowledge and techniques gained during engagements.",
     ],
   },
   {
     n: 5,
     heading: "Payment Terms",
     paras: [
-      "Payment terms are specified in individual service agreements. Late payments may incur interest at 1.5% per month. We reserve the right to suspend services for overdue accounts.",
+      "Payment terms are specified in individual pilot or licence agreements. Late payments may incur interest at 1.5% per month. We reserve the right to suspend access to the software for overdue accounts.",
     ],
   },
   {
@@ -54,14 +54,14 @@ const SECTIONS = [
     n: 7,
     heading: "Limitation of Liability",
     paras: [
-      "To the maximum extent permitted by law, We Help Automate's total liability for any claim arising from our services shall not exceed the fees paid by you in the twelve months preceding the claim. We are not liable for indirect, incidental, or consequential damages.",
+      "To the maximum extent permitted by law, We Help Automate's total liability for any claim arising from our software shall not exceed the fees paid by you in the twelve months preceding the claim. We are not liable for indirect, incidental, or consequential damages.",
     ],
   },
   {
     n: 8,
     heading: "Termination",
     paras: [
-      "Either party may terminate a service engagement with 30 days written notice. Upon termination, you are responsible for payment for all services rendered up to the termination date.",
+      "Either party may terminate a pilot or licence with 30 days written notice. Upon termination, you are responsible for payment for all use of the software up to the termination date.",
     ],
   },
   {
@@ -75,7 +75,7 @@ const SECTIONS = [
     n: 10,
     heading: "Changes to Terms",
     paras: [
-      "We may update these Terms from time to time. Continued use of our services after changes constitutes acceptance of the revised Terms.",
+      "We may update these Terms from time to time. Continued use of our software after changes constitutes acceptance of the revised Terms.",
     ],
   },
 ];
@@ -85,7 +85,7 @@ export default function TermsOfService() {
     <div data-testid="terms-of-service-page" className="overflow-x-hidden">
       <Seo
         title="Terms of Service"
-        description="The terms that govern your use of We Help Automate software, custom builds and website."
+        description="The terms that govern your use of We Help Automate software, including Ragnar, and website."
         path="/terms-of-service"
         jsonLd={graph([
           ORG,
@@ -94,7 +94,7 @@ export default function TermsOfService() {
             path: "/terms-of-service",
             name: "Terms of Service",
             description:
-              "The terms that govern your use of We Help Automate software, custom builds and website.",
+              "The terms that govern your use of We Help Automate software, including Ragnar, and website.",
           }),
           breadcrumb([
             { name: "Home", path: "/" },
@@ -107,7 +107,7 @@ export default function TermsOfService() {
         title="Terms of"
         italicWord="Service."
         subtitle={`Last updated: ${LAST_UPDATED}`}
-        showForm={false}
+
       />
 
       <ScrollSection direction="left" settle depth={0} intensity={0.4}>

@@ -8,19 +8,17 @@ import { EASE } from "@/lib/motion";
 // Reuse the same WhatsApp identity as the floating button.
 const WHATSAPP_NUMBER = "918180861084";
 const WHATSAPP_PREFILL =
-  "Hi WeHA, I got a little lost on your site (a 404, oops). I'd like to hear about Ragnar and your custom automation.";
+  "Hi WeHA, I got a little lost on your site (a 404, oops). I'd like to know about the Ragnar pilot.";
 const WA_HREF = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_PREFILL)}`;
 
-// Witty "busywork" chips that drift in the background — the kind of manual
-// chaos automation makes disappear (hence the strike-through).
+// SEO problem chips that drift in the background: the kind Ragnar's
+// Technical SEO catches (hence the strike-through).
 const CHIPS = [
-  { label: "copy → paste → repeat", top: "16%", left: "8%", rot: "-6deg", dur: "8.5s", delay: "0s" },
-  { label: "manual data entry", top: "28%", left: "78%", rot: "5deg", dur: "10s", delay: "0.6s" },
-  { label: "Spreadsheet_v7_FINAL_final.xlsx", top: "70%", left: "10%", rot: "4deg", dur: "9.4s", delay: "1.1s" },
-  { label: "CC: literally everyone", top: "78%", left: "72%", rot: "-4deg", dur: "8.8s", delay: "0.3s" },
-  { label: "Re: Re: Re: follow-up", top: "44%", left: "84%", rot: "7deg", dur: "11s", delay: "1.6s" },
-  { label: "TODO: automate this 🙃", top: "58%", left: "4%", rot: "-3deg", dur: "9.8s", delay: "0.9s" },
-  { label: "404 unread emails", top: "86%", left: "80%", rot: "3deg", dur: "10.6s", delay: "1.3s" },
+  { label: "broken link", top: "16%", left: "8%", rot: "-6deg", dur: "8.5s", delay: "0s" },
+  { label: "orphan page", top: "28%", left: "78%", rot: "5deg", dur: "10s", delay: "0.6s" },
+  { label: "redirect chain", top: "70%", left: "10%", rot: "4deg", dur: "9.4s", delay: "1.1s" },
+  { label: "missing alt text", top: "78%", left: "72%", rot: "-4deg", dur: "8.8s", delay: "0.3s" },
+  { label: "noindex by mistake", top: "44%", left: "84%", rot: "7deg", dur: "11s", delay: "1.6s" },
 ];
 
 // A loose constellation (nodes + links) echoing the brand's network motif.
@@ -48,7 +46,7 @@ export default function NotFound() {
     >
       <Seo
         title="404 | Page not found"
-        description="This page wandered off. WeHA builds AI software, including Ragnar, your AI SEO director. Connect with us on WhatsApp."
+        description="This page went missing. Ragnar's Technical SEO would have caught it. Connect with us on WhatsApp."
         path="/404"
         noindex
       />
@@ -89,7 +87,7 @@ export default function NotFound() {
           ))}
         </svg>
 
-        {/* Floating busywork chips */}
+        {/* Floating SEO problem chips */}
         {CHIPS.map((c, i) => (
           <span
             key={i}
@@ -118,7 +116,7 @@ export default function NotFound() {
           Error 404: Page not found
         </motion.span>
 
-        {/* 4 ⚙ 4 — the cog is the only thing still running */}
+        {/* 4 ⚙ 4: the cog is the only thing still running */}
         <motion.div
           variants={{ hidden: { opacity: 0, scale: 0.92 }, show: { opacity: 1, scale: 1 } }}
           transition={{ duration: 0.6, ease: EASE }}
@@ -142,8 +140,8 @@ export default function NotFound() {
           transition={{ duration: 0.6, ease: EASE }}
           className="weha-display mt-6 text-4xl sm:text-5xl lg:text-6xl leading-[1.06] text-weha-text"
         >
-          This page got lost in the{" "}
-          <span className="italic text-weha-teal">busywork.</span>
+          This page went{" "}
+          <span className="italic text-weha-teal">missing.</span>
         </motion.h1>
 
         <motion.p
@@ -151,8 +149,7 @@ export default function NotFound() {
           transition={{ duration: 0.5, ease: EASE }}
           className="mx-auto mt-5 max-w-xl text-lg text-weha-muted leading-relaxed"
         >
-          We build software that handles the busywork, yet this URL somehow
-          slipped through the cracks. Very on-brand for manual work.
+          Ragnar&apos;s Technical SEO would have caught it.
         </motion.p>
 
         {/* The requested message */}
@@ -211,11 +208,11 @@ export default function NotFound() {
           </Link>
           <span className="hidden sm:inline text-weha-faint">·</span>
           <Link
-            to="/custom-automation"
+            to="/ai-seo-department"
             data-testid="notfound-services"
             className="inline-flex items-center gap-2 font-medium text-weha-muted transition-colors hover:text-weha-teal"
           >
-            See custom automation <ArrowRight size={15} />
+            Meet Ragnar <ArrowRight size={15} />
           </Link>
         </motion.div>
       </motion.div>

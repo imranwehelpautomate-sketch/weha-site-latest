@@ -8,7 +8,7 @@ export const SITE = (
 ).replace(/\/$/, "");
 
 const DESCRIPTION =
-  "Software company. WeHA builds AI software for growing businesses. Our flagship, Ragnar, is an AI SEO director and his crew of specialists, installed on your own server and trained on your data. We also build custom AI automations on the tools you already use, fully owned by you.";
+  "AI product company in Pune, India. WeHA builds Ragnar, an AI SEO director and his crew of eight AI specialists, installed on the customer's own server and trained on their data.";
 
 // Canonical Organization node. Reused (by @id) across every page. Modelled as
 // Organization and Corporation (a software company).
@@ -29,7 +29,7 @@ export const ORG = {
     caption: "We Help Automate",
   },
   image: `${SITE}/og-default.png`,
-  slogan: "AI software for growing businesses. Meet Ragnar, your AI SEO director.",
+  slogan: "Ragnar, your AI SEO director, and his crew of specialists.",
   description: DESCRIPTION,
   email: "hello@wehelpautomate.com",
   telephone: "+91-81808-61084",
@@ -37,19 +37,11 @@ export const ORG = {
   knowsAbout: [
     "AI software",
     "AI SEO",
+    "Technical SEO",
+    "Content strategy",
     "Answer engine optimization",
-    "AI automation",
-    "Workflow automation",
-    "Business process automation",
+    "Generative engine optimization",
     "AI agents",
-    "Agentic AI",
-    "Lead generation automation",
-    "CRM automation",
-    "Marketing automation",
-    "Customer support automation",
-    "n8n",
-    "Zapier",
-    "Make",
   ],
   address: {
     "@type": "PostalAddress",
@@ -66,7 +58,7 @@ export const ORG = {
       telephone: "+91-81808-61084",
       email: "hello@wehelpautomate.com",
       contactType: "customer service",
-      areaServed: ["IN", "AE", "AU", "SG"],
+      areaServed: ["IN", "US", "CA"],
       availableLanguage: ["English"],
     },
   ],
@@ -75,18 +67,9 @@ export const ORG = {
     { "@type": "Country", name: "United States" },
     { "@type": "Country", name: "Canada" },
   ],
-  founder: [
-    { "@type": "Person", name: "Imran Shaikh", jobTitle: "Co-Founder" },
-    {
-      "@type": "Person",
-      name: "Selena Thomas",
-      jobTitle: "Co-Founder & COO",
-      sameAs: ["https://www.linkedin.com/in/selena-thomas-9839472b8/"],
-    },
-  ],
+  founder: [{ "@type": "Person", name: "Imran Shaikh", jobTitle: "Founder" }],
   sameAs: [
     "https://www.linkedin.com/company/we-help-automate",
-    "https://www.linkedin.com/in/selena-thomas-9839472b8/",
   ],
 };
 
@@ -143,7 +126,7 @@ export const webPage = ({
 };
 
 // Build a Service node provided by the organization.
-export const service = ({ name, description, serviceType, areaServed = "Worldwide", url, id }) => ({
+export const service = ({ name, description, serviceType, areaServed = ["IN", "US", "CA"], url, id }) => ({
   "@type": "Service",
   ...(id ? { "@id": id } : {}),
   name,

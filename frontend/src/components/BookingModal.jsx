@@ -148,9 +148,9 @@ export default function BookingModal({ open, onOpenChange }) {
         className="!p-0 !gap-0 overflow-hidden border-weha-border bg-weha-bg text-weha-text shadow-2xl rounded-2xl max-h-[92vh] overflow-y-auto"
       >
         {/* sr-only title/desc to satisfy radix a11y */}
-        <DialogTitle className="sr-only">Join the Ragnar pilot or scope a custom build</DialogTitle>
+        <DialogTitle className="sr-only">Book a Ragnar pilot call</DialogTitle>
         <DialogDescription className="sr-only">
-          Pick a date and time and tell us about your site or the process you want to automate.
+          15 minutes, or 30 if you need it. We look at your site and check pilot fit.
         </DialogDescription>
 
         {step === 3 ? (
@@ -182,10 +182,10 @@ export default function BookingModal({ open, onOpenChange }) {
             <aside className="hidden md:flex flex-col justify-between p-7 lg:p-8 bg-weha-surface border-r border-weha-border">
               <div>
                 <h2 className="weha-display text-3xl lg:text-4xl leading-tight">
-                  Let&apos;s <span className="italic text-weha-teal">Chat.</span>
+                  Book a Ragnar <span className="italic text-weha-teal">pilot call.</span>
                 </h2>
                 <p className="mt-4 text-weha-muted leading-relaxed text-[0.95rem]">
-                  On the call we will understand your goals. For the Ragnar pilot, we check fit. For a custom build, our engineers scope your automation. You get our honest opinion.{" "}
+                  15 minutes, or 30 if you need it. We look at your site and check pilot fit. You get our honest opinion.{" "}
                   <span className="italic text-weha-text">No BS.</span>
                 </p>
                 <div
@@ -204,15 +204,15 @@ export default function BookingModal({ open, onOpenChange }) {
                   </span>
                   <div className="min-w-0">
                     <p className="text-[0.9rem] font-semibold text-weha-text leading-snug">Honest, no-obligation calls.</p>
-                    <p className="mt-1 text-[0.78rem] text-weha-muted leading-relaxed">No sales script. Just an honest look at where Ragnar or a custom build can save you time.</p>
+                    <p className="mt-1 text-[0.78rem] text-weha-muted leading-relaxed">No sales script. Just an honest look at whether Ragnar fits your site.</p>
                   </div>
                 </div>
               </div>
               <ul className="mt-8 space-y-3.5 text-[0.95rem]">
                 {[
-                  "Check fit for the Ragnar pilot",
-                  "Scope a custom automation build",
-                  "Get an honest answer from our engineers",
+                  "We look at your site",
+                  "We check fit for the Ragnar pilot",
+                  "You get an honest answer",
                 ].map(x => (
                   <li key={x} className="flex gap-3"><span className="text-weha-teal mt-1">✦</span><span>{x}</span></li>
                 ))}
@@ -245,7 +245,7 @@ export default function BookingModal({ open, onOpenChange }) {
                     {TIMEZONES.map(z => <option key={z.value} value={z.value}>{z.label}</option>)}
                   </select>
 
-                  {/* Call length — 15 min default, optional extend to 30 min */}
+                  {/* Call length: 15 min default, optional extend to 30 min */}
                   <label className="weha-label flex items-center gap-2">
                     <Clock size={13} /> Call length
                   </label>
@@ -436,9 +436,9 @@ export default function BookingModal({ open, onOpenChange }) {
                       value={form.email} onChange={updateForm("email")} data-testid="booking-email" />
                   </div>
                   <div>
-                    <label className="weha-label" htmlFor="bk-process">Your site, or the process you want to fix</label>
+                    <label className="weha-label" htmlFor="bk-process">Your site, and what you want from search</label>
                     <textarea id="bk-process" rows={3} className="weha-input resize-none"
-                      placeholder="e.g. We copy new leads into a spreadsheet every morning…"
+                      placeholder="e.g. example.com. We want more pages in Google and in AI answers."
                       value={form.process} onChange={updateForm("process")} data-testid="booking-process" />
                   </div>
 

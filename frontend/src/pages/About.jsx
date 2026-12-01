@@ -2,78 +2,66 @@ import PageHero from "@/components/PageHero";
 import CTABanner from "@/components/CTABanner";
 import Reveal from "@/components/Reveal";
 import ScrollSection from "@/components/ScrollSection";
-import IntegrationStrip from "@/components/IntegrationStrip";
 import Magnetic from "@/components/Magnetic";
 import CountUp from "@/components/CountUp";
 import FlowDiagram from "@/components/FlowDiagram";
 import Seo from "@/components/Seo";
 import { motion } from "framer-motion";
-import { Linkedin, Search, Wrench, BadgeCheck, KeyRound, FileText, GraduationCap, Workflow, Users, Zap, Layers, ArrowRight } from "lucide-react";
+import { Linkedin, ShieldCheck, Server, BadgeCheck, Globe, Eye, Users, KeyRound, Compass, Check, ArrowRight } from "lucide-react";
 import { useBooking } from "@/context/BookingContext";
-import { PLAYBOOK_URL } from "@/lib/resourceLinks";
 import { ORG, WEBSITE, SITE, breadcrumb, webPage, graph } from "@/lib/seoSchemas";
 
 const ASSET = (p) => `${process.env.PUBLIC_URL || ""}${p}`;
 
 const story = [
-  "Look at almost any capable team and you'll find the same thing: smart people losing hours every week to work software should be doing for them. Copying data between tools. Chasing the same follow-ups. Rebuilding the same report by hand, every single week.",
-  "Most businesses already sense that AI could help. What they don't have is a clear place to start. And too many AI tools make it worse, overcomplicating simple problems or locking people into systems they can never leave.",
-  "WeHA was started by two operators who had spent years building marketing and automation systems. They decided to build the software company they wished existed: one that ships practical AI products, proves they work, and puts them in your hands.",
-  "That idea built our flagship product, Ragnar: an AI SEO director and a crew of AI specialists who run a company's SEO every day, on that company's own server. Ragnar is in pilot, and our own site is its first home. Our engineering team also builds custom automations for teams that need their own.",
+  "Most growing businesses pay for SEO and cannot see it. An agency sends a PDF once a month. What changed on the site, and why, stays a mystery.",
+  "Then search moved. Buyers now ask ChatGPT, Perplexity and Google's AI Overviews, and those answers name a few brands. Being one of them needs daily work: technical fixes, content, and proof that every claim is true.",
+  "We spent years doing that work by hand. So we built the team we wanted: Ragnar, an AI SEO director, and eight AI specialists who work every day, on your server, in a room you can watch.",
 ];
 
-const belief = "Automation should give you ownership and time back, not another subscription you're trapped in.";
+const belief = "Your SEO team should work where you can see it, on a server you control.";
 
-const mission =
-  "To make practical AI software accessible to any business: simple to adopt, built on the tools you already use, and owned by you.";
+const mission = "Give every growing business a full SEO team it can watch, correct and own.";
 
 const vision =
-  "A world where small and mid-sized teams compete on ideas and service, not on how many hours they can grind, because the repetitive work runs itself.";
+  "A ten-person company that is as easy to find, on Google and in AI answers, as a company ten times its size.";
+
+const brief = [
+  "Technical SEO fixed two pages Google could not index.",
+  "Content Writer drafted the pricing guide. It waits for your approval.",
+  "The AEO/GEO Specialist found three questions where AI answers cite a competitor.",
+  "Next: the Analyst's weekly report on Friday.",
+];
 
 const founders = [
   {
     name: "Imran Shaikh",
-    role: "Co-Founder",
+    role: "Founder",
     photo: ASSET("/founders/imran.jpeg"),
-    alt: "Portrait of Imran Shaikh, Co-Founder of WeHA",
-    bio: "Imran is a full-stack marketer and AI systems builder with 8+ years across SEO, paid media, content, analytics and RevOps. He builds AI agents and automated workflows on a modern stack including OpenClaw, n8n, Claude Code and Zapier, and believes marketing and operations should run on systems, not manual effort. An IIM Kozhikode alum (Digital Marketing for Performance & Growth), he leads what WeHA builds: the AI products and the custom automation systems behind them.",
-  },
-  {
-    name: "Selena Thomas",
-    role: "Co-Founder & COO",
-    photo: ASSET("/founders/selena.jpeg"),
-    alt: "Portrait of Selena Thomas, Co-Founder and COO of WeHA",
-    bio: "Selena is a digital marketing leader with experience across Mastercard, Merkle Sokrati and Cybage. She leads operations, customer relationships and go-to-market at WeHA, making sure every pilot and custom build starts with the right questions and that customers get a clear, human experience from the first call to handoff.",
-    linkedin: "https://www.linkedin.com/in/selena-thomas-9839472b8/",
+    alt: "Portrait of Imran Shaikh, Founder of WeHA",
+    bio: "Imran is a full-stack marketer and AI systems builder with 8+ years across SEO, paid media, content, analytics and RevOps. He leads product at WeHA and designs how Ragnar and its crew work. An IIM Kozhikode alum (Digital Marketing for Performance and Growth).",
   },
 ];
 
 const stats = [
-  { value: 10, suffix: "+", label: "years across marketing & automation" },
-  { value: 30, suffix: "+", label: "tools we build and automate across" },
-  { value: 100, suffix: "%", label: "yours: code, docs and accounts, on custom builds" },
-  { value: 0, text: "Days", label: "to your first live automation" },
+  { value: 9, label: "AI roles in the full department" },
+  { value: 1, label: "point of contact: Ragnar" },
+  { value: 0, label: "client data on our servers" },
+  { value: 3, label: "markets: India, US, Canada" },
 ];
 
 const howWeWork = [
-  { icon: Search, title: "Listen", caption: "We map how you actually work" },
-  { icon: Wrench, title: "Build", caption: "One system, on your tools" },
-  { icon: BadgeCheck, title: "Prove", caption: "We show it works on real data" },
-  { icon: KeyRound, title: "Hand over", caption: "Docs, accounts and keys to you" },
-];
-
-const deliverables = [
-  { icon: Workflow, title: "A working system", body: "Built and running on the tools you already use, doing real work from day one." },
-  { icon: FileText, title: "Full documentation", body: "Every workflow written up in plain English, so nothing lives only in someone's head." },
-  { icon: KeyRound, title: "All your accounts", body: "Every credential, key and login handed to you. You own the whole thing, no strings." },
-  { icon: GraduationCap, title: "A team that can run it", body: "We walk your people through it so they can operate and tweak it with confidence." },
+  { icon: ShieldCheck, title: "Honest by design", caption: "Eleven layers stop the crew faking results, inventing numbers or acting on its own." },
+  { icon: Server, title: "Your server, your data", caption: "Ragnar installs on infrastructure you control and reads only what you grant." },
+  { icon: BadgeCheck, title: "Tested before it ships", caption: "Every specialist passes its own tests before release." },
+  { icon: Globe, title: "Our own site first", caption: "Ragnar runs on this website before it runs on yours." },
 ];
 
 const reasons = [
-  { icon: Users, title: "Operators, not theorists", body: "We've run marketing and operations ourselves, so we build systems that hold up in the real world, not slideware." },
-  { icon: Zap, title: "Live in days, not months", body: "You see a working automation fast. We expand from proven results, never from promises." },
-  { icon: Layers, title: "Built on your tools", body: "Our builds run on top of the stack you already use wherever we can. No rip-outs, no forced migrations." },
-  { icon: KeyRound, title: "You own everything", body: "Code, docs and accounts are handed over. No lock-in, and no monthly hostage fees." },
+  { icon: Users, title: "SEO people, not theorists", body: "We did this work for years before we built software for it." },
+  { icon: Eye, title: "You see everything", body: "Daily brief, team room, decision log." },
+  { icon: BadgeCheck, title: "You approve what matters", body: "Nothing public ships without \"Go Ragnar\"." },
+  { icon: KeyRound, title: "You keep your data", body: "It stays on your server, for the whole contract." },
 ];
 
 export default function About() {
@@ -81,8 +69,8 @@ export default function About() {
   return (
     <div data-testid="about-page" className="overflow-x-hidden">
       <Seo
-        title="About WeHA | AI Software Company"
-        description="WeHA builds AI software for growing businesses. Our flagship is Ragnar, an AI SEO director and crew, now in pilot. We also build custom automations."
+        title="About WeHA | The AI Product Company Behind Ragnar"
+        description="WeHA is an AI product company in Pune, India. We build Ragnar, an AI SEO director and his crew of specialists that runs on your own server."
         path="/about"
         jsonLd={graph([
           ORG,
@@ -91,23 +79,15 @@ export default function About() {
             path: "/about",
             name: "About WeHA",
             description:
-              "WeHA is a software company building AI products. Our flagship is Ragnar, an AI SEO director and crew, in pilot now. We also build custom automations.",
+              "WeHA is an AI product company in Pune, India. We build Ragnar, an AI SEO director and his crew of specialists that runs on your own server.",
             type: "AboutPage",
           }),
           {
             "@type": "Person",
             name: "Imran Shaikh",
-            jobTitle: "Co-Founder",
+            jobTitle: "Founder",
             image: `${SITE}/founders/imran.jpeg`,
             worksFor: { "@id": `${SITE}/#organization` },
-          },
-          {
-            "@type": "Person",
-            name: "Selena Thomas",
-            jobTitle: "Co-Founder & COO",
-            image: `${SITE}/founders/selena.jpeg`,
-            worksFor: { "@id": `${SITE}/#organization` },
-            sameAs: ["https://www.linkedin.com/in/selena-thomas-9839472b8/"],
           },
           breadcrumb([
             { name: "Home", path: "/" },
@@ -117,17 +97,38 @@ export default function About() {
       />
       <PageHero
         kicker="About"
-        title="We build AI software"
-        italicWord="that gives time back."
-        subtitle="WeHA exists because too many capable teams spend their days on work software should be doing for them. We build the software, and the custom systems, that give that time back."
-        formHeading="Get the free AI Transformation Playbook"
-        formSubheading="A practical 10-chapter framework for figuring out where AI fits, what to automate first, and how to roll it out. No jargon, no obligation."
-        formTestid="about-lead-form"
-        formSource="playbook:about-hero"
-        formDownloadUrl={PLAYBOOK_URL}
-      />
+        title="We build Ragnar."
+        italicWord="Nothing else."
+        subtitle="WeHA is an AI product company in Pune, India. We build one product: Ragnar, an AI SEO director and his crew of specialists, on your own server."
 
-      <IntegrationStrip heading="The tools we build with" />
+        ctaSlot={
+          <Magnetic>
+            <button type="button" onClick={openBooking} className="btn-teal" data-cursor="hover" data-testid="about-hero-cta">
+              Join the Ragnar pilot <ArrowRight size={15} />
+            </button>
+          </Magnetic>
+        }
+        rightSlot={
+          <div className="weha-card p-6 md:p-7" data-testid="about-hero-brief">
+            <div className="flex items-center gap-2">
+              <span className="grid h-9 w-9 place-items-center rounded-xl" style={{ background: "var(--weha-teal-soft)" }}>
+                <Compass size={18} className="text-weha-teal" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-weha-text">Ragnar, your AI SEO Director</p>
+                <p className="text-xs text-weha-faint">Daily brief · example</p>
+              </div>
+            </div>
+            <ul className="mt-5 space-y-3">
+              {brief.map((t) => (
+                <li key={t} className="flex gap-3 text-sm text-weha-muted leading-relaxed">
+                  <Check size={16} className="mt-0.5 shrink-0 text-weha-teal" /> {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+        }
+      />
 
       {/* SECTION 1 - OUR STORY */}
       <ScrollSection direction="left">
@@ -136,7 +137,7 @@ export default function About() {
           <Reveal>
             <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">Why WeHA exists</span>
             <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text leading-tight">
-              The work nobody should be doing by hand.
+              SEO you can actually see.
             </h2>
           </Reveal>
           <div className="mt-8 space-y-6 text-lg text-weha-muted leading-relaxed">
@@ -164,9 +165,9 @@ export default function About() {
         />
         <div className="relative max-w-7xl mx-auto px-5 sm:px-8">
           <Reveal>
-            <span className="text-xs font-semibold tracking-[0.2em] uppercase" style={{ color: "#9b80e0" }}>Where we stand</span>
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase" style={{ color: "#9b80e0" }}>By the numbers</span>
             <h2 className="weha-display text-3xl md:text-4xl mt-3 text-[#f7f6f2] max-w-2xl leading-snug">
-              Small team. Serious operators.
+              Facts, not results.
             </h2>
           </Reveal>
           <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-y-10">
@@ -174,7 +175,7 @@ export default function About() {
               <Reveal key={s.label} delay={i * 0.08}>
                 <div className={i > 0 ? "md:border-l md:pl-8" : ""} style={i > 0 ? { borderColor: "rgba(155,128,224,0.15)" } : undefined}>
                   <p className="weha-display text-5xl md:text-6xl" style={{ color: "#9b80e0" }}>
-                    <CountUp value={s.value} suffix={s.suffix} text={s.text} />
+                    <CountUp value={s.value} />
                   </p>
                   <p className="mt-3 text-[#c9c5bd] leading-snug">{s.label}</p>
                 </div>
@@ -210,16 +211,10 @@ export default function About() {
       <section className="section-glass relative section-solid py-20 md:py-28" data-testid="about-process">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Reveal>
-            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">How we build</span>
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">How we build Ragnar</span>
             <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text leading-tight">
-              Four steps. No mystery.
+              Four rules. No shortcuts.
             </h2>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <p className="mt-5 text-lg text-weha-muted max-w-2xl leading-relaxed">
-              Every custom build follows the same simple path, from understanding how you work to
-              handing you the keys. You always know exactly where things stand.
-            </p>
           </Reveal>
           <Reveal delay={0.14}>
             <div className="mt-14">
@@ -236,7 +231,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Reveal>
             <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">The team</span>
-            <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text">Meet the founders.</h2>
+            <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text">Meet the founder.</h2>
           </Reveal>
           <div className="mt-12 grid gap-8 md:grid-cols-2">
             {founders.map((f, i) => (
@@ -285,47 +280,6 @@ export default function About() {
       </section>
       </ScrollSection>
 
-      {/* SECTION 3.5 - WHAT YOU WALK AWAY WITH (animated cards) */}
-      <ScrollSection direction="right">
-      <section className="section-glass py-20 md:py-28 bg-weha-surface border-y border-weha-border" data-testid="about-deliverables">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <Reveal>
-            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">What you walk away with</span>
-            <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text leading-tight">
-              On custom builds, you keep everything.
-            </h2>
-          </Reveal>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {deliverables.map((d, i) => {
-              const Icon = d.icon;
-              return (
-                <Reveal key={d.title} delay={(i % 4) * 0.06}>
-                  <motion.div
-                    className="weha-card h-full p-7"
-                    data-cursor="hover"
-                    data-testid={`deliverable-${i + 1}`}
-                    whileHover={{ y: -6 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 24 }}
-                  >
-                    <motion.span
-                      className="grid h-12 w-12 place-items-center rounded-xl"
-                      style={{ background: "var(--weha-teal-soft)" }}
-                      whileHover={{ rotate: -8, scale: 1.08 }}
-                      transition={{ type: "spring", stiffness: 300, damping: 15 }}
-                    >
-                      <Icon size={22} className="text-weha-teal" />
-                    </motion.span>
-                    <h3 className="weha-display text-2xl mt-5 text-weha-text">{d.title}</h3>
-                    <p className="mt-3 text-sm text-weha-muted leading-relaxed">{d.body}</p>
-                  </motion.div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-      </ScrollSection>
-
       {/* SECTION 4 - REASONS TO CHOOSE WEHA (two-column, animated grid) */}
       <ScrollSection direction="left">
       <section className="section-glass relative section-solid py-20 md:py-28" data-testid="about-reasons">
@@ -335,16 +289,9 @@ export default function About() {
             <Reveal>
               <span className="text-xs font-semibold tracking-[0.2em] uppercase text-weha-teal">Why teams pick WeHA</span>
               <h2 className="weha-display text-4xl md:text-5xl mt-3 text-weha-text leading-[1.05]">
-                Reasons to build{" "}
-                <span className="italic text-weha-teal">with WeHA.</span>
+                Why Ragnar{" "}
+                <span className="italic text-weha-teal">works this way.</span>
               </h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="mt-6 text-lg text-weha-muted leading-relaxed max-w-md">
-                We are a young software company run by people who have actually done the work. That shows up in
-                how fast we ship, how little we lock you in, and how clearly we explain everything. It is also why
-                Ragnar, our flagship, reports to you every day.
-              </p>
             </Reveal>
             <Reveal delay={0.18}>
               <div className="mt-8">
@@ -368,7 +315,7 @@ export default function About() {
               >
                 <BadgeCheck size={18} className="text-weha-teal shrink-0" />
                 <span className="text-sm font-medium text-weha-text">
-                  In pilot &middot; No lock-in &middot; You own your data
+                  In pilot &middot; Runs on your server &middot; You own your data
                 </span>
               </div>
             </Reveal>
@@ -409,8 +356,8 @@ export default function About() {
       {/* SECTION 5 - CTA BANNER */}
       <ScrollSection direction="left">
       <CTABanner
-        heading="Let's give your team its time back."
-        sub="Join the Ragnar pilot, or talk to our engineers about a custom build."
+        heading="Meet the crew on your own site."
+        sub="Join the Ragnar pilot. We are choosing a small number of partners in India, the US and Canada."
         cta="Join the Ragnar pilot"
         testid="about-cta"
       />
