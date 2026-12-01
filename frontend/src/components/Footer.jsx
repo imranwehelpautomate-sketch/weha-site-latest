@@ -153,14 +153,24 @@ export default function Footer() {
           <div>
             <p className="text-xs font-semibold tracking-widest uppercase text-weha-faint mb-4">Head office</p>
             <p className="text-weha-muted leading-relaxed">
-              Pune, India. Serving India, the United States and Canada.
+              We Work Amanora Crest, 4th floor, Amanora Town Centre, Amanora Park Town, Hadapsar, 411 028.
+              <br />
+              Pune, Maharashtra, India.
             </p>
+            <p className="mt-2 text-sm text-weha-muted">Serving India, the United States and Canada.</p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="mt-5 inline-block text-weha-text hover:text-weha-teal transition-colors"
               data-testid="footer-email"
             >
               {CONTACT_EMAIL}
+            </a>
+            <a
+              href="tel:+918180861084"
+              className="mt-2 block text-weha-text hover:text-weha-teal transition-colors"
+              data-testid="footer-phone"
+            >
+              +91 81808 61084
             </a>
             <p
               className="mt-4 flex items-center gap-2 text-sm text-weha-muted"
